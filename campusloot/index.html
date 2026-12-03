@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CampusLoot — Student Perks</title>
+<meta name="description" content="Free tools, cloud credits, courses and discounts for students. Every link goes to the official page.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%23ff5a1f'/><text x='32' y='44' font-size='34' text-anchor='middle' font-family='Arial' font-weight='900' fill='white'>CL</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fffaf3; --surface:#ffffff; --ink:#1b1712; --muted:#6b6257; --line:#eadfce;
+  --accent:#ff5a1f; --accent-ink:#ffffff; --chip:#fff1e3; --tag:#e9f7ef; --tag-ink:#17663a;
+  --shadow:0 1px 0 var(--line), 0 8px 24px -16px rgba(60,30,0,.25);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#14110e; --surface:#1d1915; --ink:#f6efe6; --muted:#a89d90; --line:#342c24;
+    --accent:#ff7a45; --accent-ink:#1a0f08; --chip:#2a221b; --tag:#16301f; --tag-ink:#8fe0ad;
+    --shadow:0 1px 0 var(--line);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#14110e; --surface:#1d1915; --ink:#f6efe6; --muted:#a89d90; --line:#342c24;
+  --accent:#ff7a45; --accent-ink:#1a0f08; --chip:#2a221b; --tag:#16301f; --tag-ink:#8fe0ad;
+  --shadow:0 1px 0 var(--line);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;margin:0}
+
+/* top bar */
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:12px;height:60px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Space Grotesk";font-weight:700;font-size:19px}
+.logo b{display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:var(--accent);color:var(--accent-ink);font-size:14px}
+.bar nav{margin-left:auto;display:flex;gap:8px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:9px 14px;border-radius:999px;font:600 14px Inter;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:var(--ink)}
+.btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.accent{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.icon-btn{width:38px;height:38px;padding:0;justify-content:center}
+.hide-sm{}
+@media (max-width:560px){.hide-sm{display:none}}
+
+/* hero */
+.hero{padding:64px 0 40px;display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center}
+.eyebrow{display:inline-block;font:600 12px Inter;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+.hero h1{font-size:clamp(40px,7vw,72px);line-height:1}
+.hero h1 span{background:var(--accent);color:var(--accent-ink);padding:0 .18em;border-radius:.15em;display:inline-block;transform:rotate(-2deg)}
+.hero p{color:var(--muted);font-size:18px;max-width:520px;margin:20px 0 28px}
+.hero .cta{display:flex;gap:10px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow)}
+.stat strong{display:block;font:700 34px "Space Grotesk";line-height:1}
+.stat span{color:var(--muted);font-size:14px}
+.stat.big{grid-column:span 2;background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.stat.big span{color:inherit;opacity:.7}
+@media (max-width:820px){.hero{grid-template-columns:1fr;padding-top:40px}}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:8px 0 56px;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;border-top:2px solid var(--ink);padding-top:14px}
+.steps li::before{content:"0" counter(s);font:700 13px "Space Grotesk";color:var(--accent);display:block;margin-bottom:6px}
+.steps h3{font-size:17px;margin-bottom:4px}
+.steps p{margin:0;color:var(--muted);font-size:14px}
+@media (max-width:700px){.steps{grid-template-columns:1fr}}
+
+/* deals */
+.deals-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.deals-head h2{font-size:clamp(28px,4vw,40px)}
+.deals-head p{margin:6px 0 0;color:var(--muted);font-size:14px;max-width:560px}
+.tools{position:sticky;top:60px;z-index:5;background:var(--bg);padding:12px 0;border-bottom:1px solid var(--line);margin-bottom:20px}
+.searchrow{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.search{flex:1;display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:0 14px}
+.search:focus-within{border-color:var(--ink)}
+.search input{flex:1;border:0;background:transparent;color:var(--ink);font:500 15px Inter;padding:12px 0;outline:none;min-width:0}
+.count{font:600 13px Inter;color:var(--muted);white-space:nowrap}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:7px 12px;font:600 13px Inter;cursor:pointer}
+.chip small{opacity:.55;margin-left:4px}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.card{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow);transition:transform .15s,border-color .15s}
+.card:hover{transform:translateY(-2px);border-color:var(--muted)}
+.card .top{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.mono{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font:700 16px "Space Grotesk";color:#fff}
+.card h3{font-size:17px;line-height:1.2}
+.card .cat{font-size:12px;color:var(--muted)}
+.perk{font:700 20px/1.2 "Space Grotesk";margin:0 0 6px}
+.who{font-size:13px;color:var(--muted);margin:0 0 16px;flex:1}
+.card .foot{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tag{font:600 11px Inter;background:var(--tag);color:var(--tag-ink);padding:4px 8px;border-radius:6px}
+.claim{margin-left:auto;font:600 13px Inter;text-decoration:none;color:var(--accent);display:inline-flex;gap:4px;align-items:center}
+.claim:hover{text-decoration:underline}
+.empty{text-align:center;padding:60px 16px;color:var(--muted);display:none}
+
+/* follow band */
+.band{margin:72px 0 40px;background:var(--accent);color:var(--accent-ink);border-radius:28px;padding:40px 28px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center}
+.band h2{font-size:clamp(26px,4vw,38px);line-height:1.05}
+.band p{margin:10px 0 0;opacity:.85}
+.band .btn{background:var(--accent-ink);color:var(--accent);border-color:var(--accent-ink);font-size:15px;padding:12px 20px}
+@media (max-width:700px){.band{grid-template-columns:1fr}}
+
+footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a{color:var(--ink);font-weight:600;text-decoration:none}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top"><b>CL</b>CampusLoot</a>
+    <nav>
+      <a class="btn hide-sm" href="#deals">Browse perks</a>
+      <a class="btn primary" href="https://x.com/intent/follow?screen_name=27_bishal" target="_blank" rel="noopener">Follow <span class="hide-sm">@27_bishal</span> ↗</a>
+      <button class="btn icon-btn" id="theme" aria-label="Toggle dark mode">☾</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+  <section class="hero">
+    <div>
+      <span class="eyebrow">Student perks, all in one place</span>
+      <h1>Your student ID is worth <span>a lot</span>.</h1>
+      <p>Free AI tools, cloud credits, pro software, courses and real-world discounts. Hand-picked, sorted, and every button opens the official signup page.</p>
+      <div class="cta">
+        <a class="btn accent" href="#deals">Start claiming →</a>
+        <a class="btn" href="https://education.github.com/pack" target="_blank" rel="noopener">Get GitHub Student Pack ↗</a>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat big"><strong id="s-total">0</strong><span>perks you can claim as a student</span></div>
+      <div class="stat"><strong id="s-cats">0</strong><span>categories</span></div>
+      <div class="stat"><strong id="s-pack">0</strong><span>via GitHub Pack</span></div>
+    </div>
+  </section>
+
+  <ol class="steps">
+    <li><h3>Pick a perk</h3><p>Search or filter by what you need — AI, cloud, design, learning or lifestyle.</p></li>
+    <li><h3>Verify once</h3><p>Most need a college email or student ID. Pack perks unlock after GitHub verifies you.</p></li>
+    <li><h3>Claim officially</h3><p>Every link goes straight to the provider. No middlemen, no sign-up here.</p></li>
+  </ol>
+
+  <section id="deals">
+    <div class="deals-head">
+      <div>
+        <h2>The perk list</h2>
+        <p>Offers, prices and eligibility differ by country and change often — always double-check on the official page before you sign up.</p>
+      </div>
+    </div>
+
+    <div class="tools">
+      <div class="searchrow">
+        <label class="search">
+          <span aria-hidden="true">⌕</span>
+          <input id="q" type="search" placeholder="Search Figma, cloud, free, ₹…" autocomplete="off">
+        </label>
+        <span class="count" id="count"></span>
+      </div>
+      <div class="chips" id="chips" role="toolbar" aria-label="Filter by category"></div>
+    </div>
+
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty">Nothing matches that. Try a different word or category.</div>
+  </section>
+
+  <section class="band">
+    <div>
+      <h2>New perks land every week.</h2>
+      <p>Follow @27_bishal on X so the next free credit doesn't pass you by.</p>
+    </div>
+    <a class="btn" href="https://x.com/intent/follow?screen_name=27_bishal" target="_blank" rel="noopener">Follow on X ↗</a>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>CampusLoot · not affiliated with any brand listed. Offers can change — check the official page.</span>
+    <span>Made by <a href="https://x.com/27_bishal" target="_blank" rel="noopener">@27_bishal</a></span>
+  </div>
+</footer>
+
+<script>
+const PACK = "https://education.github.com/pack";
+// [name, category, perk, eligibility, url, viaPack]
+const DEALS = [
+  ["Google AI Plus","AI & Dev","1 year free + 400 GB","India · student verification","https://one.google.com/ai-student"],
+  ["Google AI Pro","AI & Dev","Student price, YouTube Premium bundled","Student verification","https://one.google.com/ai-student"],
+  ["GitHub Student Pack","AI & Dev","Free — 100+ dev perks","Verified student on GitHub",PACK],
+  ["GitHub Copilot","AI & Dev","Free while studying","Student Pack verification",PACK,1],
+  ["JetBrains IDEs","AI & Dev","All Products Pack free","Student email or ID","https://www.jetbrains.com/student/"],
+  ["Clerk Pro","AI & Dev","Free while a student","Student Pack",PACK,1],
+  ["Termius Pro","AI & Dev","Free SSH client Pro","Student Pack",PACK,1],
+  ["Stripe","AI & Dev","$25 fee credits","Student Pack",PACK,1],
+  ["Testmail","AI & Dev","Essential plan free","Student Pack",PACK,1],
+
+  ["Microsoft Azure","Cloud","$100 credit, no card","Student verification","https://azure.microsoft.com/en-in/free/students"],
+  ["AWS Educate","Cloud","Free cloud labs & badges","Student signup","https://aws.amazon.com/education/awseducate/"],
+  ["GitHub Codespaces","Cloud","Extra free hours","Student Pack",PACK,1],
+  ["Heroku","Cloud","$13/mo for 2 years","Student Pack",PACK,1],
+  ["MongoDB Atlas","Cloud","$50 credit + free cert","Student Pack",PACK,1],
+  ["Namecheap","Cloud","Free .me domain + SSL, 1 yr","Student Pack",PACK,1],
+  ["Name.com","Cloud","Free eligible domain","Student Pack",PACK,1],
+  ["Datadog Pro","Cloud","2 years free","Student Pack",PACK,1],
+
+  ["Figma","Design","Pro features free","Education application","https://www.figma.com/education/apply"],
+  ["Autodesk","Design","Free education licenses","Student verification","https://www.autodesk.com/education/home"],
+  ["Unity Student","Design","Pro editor + assets free","Student verification","https://unity.com/products/unity-student"],
+  ["Sketch","Design","Education license","Student verification","https://www.sketch.com/education/"],
+
+  ["Notion","Productivity","Plus plan free","School email","https://www.notion.so/product/notion-for-education"],
+  ["Microsoft 365 A1","Productivity","Word, Excel, PPT free","School email","https://www.microsoft.com/en-us/education/products/office"],
+  ["Raycast Pro","Productivity","50% off","Student verification","https://www.raycast.com/student-program"],
+  ["Miro","Productivity","Free education plan","School email","https://miro.com/education-whiteboard/"],
+
+  ["1Password","Security","2 years free","Student Pack",PACK,1],
+  ["Hack The Box Academy","Security","Student plan","Academic email, login required","https://academy.hackthebox.com/billing"],
+  ["TryHackMe","Security","20% off","Student verification","https://tryhackme.com/students"],
+
+  ["Frontend Masters","Learning","6 months free","Student Pack",PACK,1],
+  ["Educative","Learning","6 months of courses","Student Pack",PACK,1],
+  ["DataCamp","Learning","3 months free","Student Pack",PACK,1],
+  ["Codédex Club","Learning","1 month free","Student Pack",PACK,1],
+  ["IBM SkillsBuild","Learning","Free courses + credentials","Open signup","https://skillsbuild.org/"],
+  ["SAP Learning Hub","Learning","Student edition","See official page","https://learning.sap.com/"],
+
+  ["Apple Education","Lifestyle","Student prices on Mac & iPad","India store","https://www.apple.com/in/education/"],
+  ["AppleCare+","Lifestyle","Up to 10% off","India store","https://www.apple.com/in/education/"],
+  ["Samsung Student Store","Lifestyle","Student discounts","India · verification","https://www.samsung.com/in/offer/student-discount/"],
+  ["Spotify Premium","Lifestyle","₹69/month","India · student verification","https://www.spotify.com/in-en/student/"],
+  ["Apple Music","Lifestyle","Student plan + Apple TV","India","https://music.apple.com/in/student"],
+  ["YouTube Premium","Lifestyle","Student pricing","Student verification","https://www.youtube.com/premium/student"],
+  ["IndiGo","Lifestyle","Student flight fares","Show college ID at check-in","https://www.goindigo.in/add-on-services/student-discount.html"],
+  ["UNiDAYS","Lifestyle","Discounts across brands","Student signup","https://www.myunidays.com/"],
+  ["Student Beans","Lifestyle","Discounts across brands","Student signup","https://www.studentbeans.com/"],
+
+  ["GDG on Campus","Community","Join your campus dev group","Open to students","https://gdg.community.dev/"],
+  ["MLH Hackathons","Community","Prizes, credits & swag","Register per event","https://mlh.io/events"],
+  ["Google Dev Community","Community","Events & conference passes","Via GDG / your college","https://developers.google.com/community/gdg"],
+];
+
+const CAT_COLORS = {"AI & Dev":"#7c3aed","Cloud":"#0284c7","Design":"#db2777","Productivity":"#0d9488","Security":"#b91c1c","Learning":"#ca8a04","Lifestyle":"#ea580c","Community":"#16a34a"};
+const CATS = ["All", ...Object.keys(CAT_COLORS), "GitHub Pack"];
+
+const $ = s => document.querySelector(s);
+const grid = $("#grid"), chips = $("#chips"), q = $("#q");
+let active = "All";
+
+const initials = n => n.replace(/[^A-Za-z0-9 ]/g,"").split(" ").filter(Boolean).slice(0,2).map(w=>w[0]).join("").toUpperCase();
+const esc = s => s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+grid.innerHTML = DEALS.map(([name,cat,perk,who,url,pack],i)=>`
+  <article class="card" data-i="${i}">
+    <div class="top">
+      <div class="mono" style="background:${CAT_COLORS[cat]}">${initials(name)}</div>
+      <div><h3>${esc(name)}</h3><div class="cat">${cat}</div></div>
+    </div>
+    <p class="perk">${esc(perk)}</p>
+    <p class="who">${esc(who)}</p>
+    <div class="foot">
+      ${pack?'<span class="tag">GitHub Pack</span>':''}
+      <a class="claim" href="${url}" target="_blank" rel="noopener">${pack?'Claim via Pack':'Claim'} ↗</a>
+    </div>
+  </article>`).join("");
+const cards = [...grid.children];
+
+const countFor = c => c==="All"?DEALS.length : c==="GitHub Pack"?DEALS.filter(d=>d[5]).length : DEALS.filter(d=>d[1]===c).length;
+chips.innerHTML = CATS.map(c=>`<button class="chip" aria-pressed="${c===active}" data-c="${c}">${c}<small>${countFor(c)}</small></button>`).join("");
+chips.addEventListener("click",e=>{
+  const b = e.target.closest(".chip"); if(!b) return;
+  active = b.dataset.c;
+  chips.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===b));
+  render();
+});
+q.addEventListener("input",render);
+
+function render(){
+  const term = q.value.trim().toLowerCase();
+  let shown = 0;
+  DEALS.forEach((d,i)=>{
+    const catOk = active==="All" || (active==="GitHub Pack" ? d[5] : d[1]===active);
+    const textOk = !term || d.slice(0,4).join(" ").toLowerCase().includes(term);
+    const ok = catOk && textOk;
+    cards[i].style.display = ok?"":"none";
+    if(ok) shown++;
+  });
+  $("#count").textContent = `${shown} / ${DEALS.length}`;
+  $("#empty").style.display = shown?"none":"block";
+}
+render();
+
+// stats counter
+function countUp(el,to){let n=0;const step=()=>{n=Math.min(to,n+Math.ceil(to/30));el.textContent=n;if(n<to)requestAnimationFrame(step)};step()}
+countUp($("#s-total"),DEALS.length);
+countUp($("#s-cats"),Object.keys(CAT_COLORS).length);
+countUp($("#s-pack"),DEALS.filter(d=>d[5]).length);
+
+// theme toggle
+const root = document.documentElement;
+try{const t=localStorage.getItem("cl-theme"); if(t) root.dataset.theme=t;}catch(e){}
+$("#theme").addEventListener("click",()=>{
+  const dark = root.dataset.theme ? root.dataset.theme==="dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  root.dataset.theme = dark?"light":"dark";
+  try{localStorage.setItem("cl-theme",root.dataset.theme)}catch(e){}
+});
+</script>
+</body>
+</html>
