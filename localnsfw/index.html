@@ -8,21 +8,21 @@
 <meta name="rating" content="adult">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%23ff3d7f'/><text x='32' y='42' font-size='24' text-anchor='middle' font-family='Arial' font-weight='900' fill='white'>18+</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Fira+Code:wght@400;500;600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Fira+Code:wght@400;500;600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#fbf7f9; --surface:#ffffff; --raised:#f3ecf0; --ink:#1a1016; --muted:#6e5f68; --line:#eadde4;
-  --hot:#e11d63; --hot-bg:#fde4ee; --hot-ink:#ffffff; --ok:#15803d; --ok-bg:#dcfce7; --mid:#b45309; --mid-bg:#fef3c7; --bad:#b91c1c; --bad-bg:#fee2e2;
+  --bg:#f5f2e9; --surface:#fffdf7; --raised:#f0ecdf; --ink:#14140f; --muted:#5f5d52; --line:#e2dccb;
+  --hot:#14140f; --hot-bg:#e2f3cf; --hot-ink:#ffffff; --hl:#b5e48c; --ok:#15803d; --ok-bg:#dcfce7; --mid:#b45309; --mid-bg:#fef3c7; --bad:#b91c1c; --bad-bg:#fee2e2;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --bg:#0e0a0d; --surface:#171116; --raised:#211820; --ink:#f7eef3; --muted:#a8959f; --line:#2e222b;
-    --hot:#ff4d8d; --hot-bg:#3a1023; --hot-ink:#1a0710; --ok:#4ade80; --ok-bg:#0f2a19; --mid:#fbbf24; --mid-bg:#2d220a; --bad:#f87171; --bad-bg:#2e1212;
+    --bg:#0f0f0c; --surface:#181814; --raised:#22221c; --ink:#f3f1e8; --muted:#a3a092; --line:#2d2c24;
+    --hot:#b5e48c; --hot-bg:#1f2b14; --hot-ink:#14140f; --hl:#4d7c2a; --ok:#4ade80; --ok-bg:#0f2a19; --mid:#fbbf24; --mid-bg:#2d220a; --bad:#f87171; --bad-bg:#2e1212;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#0e0a0d; --surface:#171116; --raised:#211820; --ink:#f7eef3; --muted:#a8959f; --line:#2e222b;
-  --hot:#ff4d8d; --hot-bg:#3a1023; --hot-ink:#1a0710; --ok:#4ade80; --ok-bg:#0f2a19; --mid:#fbbf24; --mid-bg:#2d220a; --bad:#f87171; --bad-bg:#2e1212;
+  --bg:#0f0f0c; --surface:#181814; --raised:#22221c; --ink:#f3f1e8; --muted:#a3a092; --line:#2d2c24;
+  --hot:#b5e48c; --hot-bg:#1f2b14; --hot-ink:#14140f; --hl:#4d7c2a; --ok:#4ade80; --ok-bg:#0f2a19; --mid:#fbbf24; --mid-bg:#2d220a; --bad:#f87171; --bad-bg:#2e1212;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -30,13 +30,13 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "DM Sans",syst
 body.locked{overflow:hidden}
 a{color:inherit}
 .wrap{max-width:1060px;margin:0 auto;padding:0 16px}
-h1,h2,h3{font-family:Unbounded,"DM Sans",sans-serif;margin:0;letter-spacing:-.02em;line-height:1.1}
+h1,h2,h3{font-family:"Bricolage Grotesque","DM Sans",sans-serif;margin:0;letter-spacing:-.02em;line-height:1.1}
 code,.mono{font-family:"Fira Code",ui-monospace,monospace}
 section{padding:60px 0}
 .tag{display:inline-block;font:600 12px "Fira Code";color:var(--hot);background:var(--hot-bg);padding:4px 10px;border-radius:999px;margin-bottom:14px}
 h2{font-size:clamp(26px,4vw,40px)}
 .sub{color:var(--muted);margin:12px 0 0;max-width:640px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:700 14px "DM Sans";text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:700 14px "DM Sans";text-decoration:none;cursor:pointer;white-space:nowrap}
 .btn:hover{border-color:var(--muted)}
 .btn.hot{background:var(--hot);border-color:var(--hot);color:var(--hot-ink)}
 .btn.ink{background:var(--ink);border-color:var(--ink);color:var(--bg)}
@@ -47,7 +47,7 @@ h2{font-size:clamp(26px,4vw,40px)}
 .gate{position:fixed;inset:0;z-index:100;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(16px);display:grid;place-items:center;padding:16px}
 .gate[hidden]{display:none}
 .gate .box{max-width:440px;width:100%;background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:30px;text-align:center}
-.gate .big{font:800 46px Unbounded;color:var(--hot)}
+.gate .big{font:800 52px "Bricolage Grotesque";color:var(--hot)}
 .gate h2{font-size:24px;margin:8px 0 10px}
 .gate p{color:var(--muted);margin:0 0 22px;font-size:15px}
 .gate .row{display:grid;gap:10px}
@@ -55,32 +55,36 @@ h2{font-size:clamp(26px,4vw,40px)}
 
 header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .bar{height:60px;display:flex;align-items:center;gap:20px}
-.logo{font:800 17px Unbounded;text-decoration:none;display:flex;gap:8px;align-items:center}
-.logo b{background:var(--hot);color:var(--hot-ink);border-radius:8px;padding:2px 7px;font-size:12px}
+.logo{font:800 17px "Bricolage Grotesque";text-decoration:none;display:flex;gap:8px;align-items:center}
+.logo b{background:#14140f;color:#b5e48c;border-radius:10px;padding:6px 9px;font:700 13px "Fira Code"}
 .nav{display:flex;gap:18px;font-size:14px;color:var(--muted)}
 .nav a{text-decoration:none}.nav a:hover{color:var(--ink)}
-.bar .right{margin-left:auto;display:flex;gap:8px}
+.bar .right{margin-left:auto;display:flex;gap:8px;align-items:center}
+.chip{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 16px 5px 5px;text-decoration:none;font-weight:800}
+.chip i{font-style:normal;width:32px;height:32px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:800 14px "Bricolage Grotesque"}
 @media (max-width:780px){.nav{display:none}}
 
 /* hero */
-.hero{padding:64px 0 30px;text-align:center}
-.hero h1{font-size:clamp(36px,7vw,74px);max-width:900px;margin:0 auto}
-.hero h1 span{color:var(--hot)}
-.hero p{color:var(--muted);font-size:18px;max-width:600px;margin:20px auto 28px}
-.hero .cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-.pills{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:28px}
-.pills span{font:500 13px "Fira Code";border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:var(--surface)}
+.hero{padding:56px 0 30px}
+.hero h1{font-size:clamp(42px,8vw,84px);max-width:900px;letter-spacing:-.045em;line-height:.98}
+.hero h1 .hl{background:linear-gradient(transparent 52%,var(--hl) 52%,var(--hl) 92%,transparent 92%);padding:0 .06em}
+.hero p{color:var(--muted);font-size:19px;max-width:620px;margin:24px 0 22px}
+.hero .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.checks{display:flex;gap:10px 22px;flex-wrap:wrap;font-size:16px;font-weight:500}
+.checks span::before{content:"✓";color:#5a9e2f;font-weight:800;margin-right:8px}
+body{background-image:radial-gradient(var(--line) 1px,transparent 1px);background-size:22px 22px}
 
 /* picker */
 .picker{display:grid;grid-template-columns:1fr 1.15fr;gap:18px;margin-top:26px}
-.pane{min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px}
+.pane{min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:24px;box-shadow:0 0 0 6px color-mix(in srgb,var(--hl) 25%,transparent)}
 .pane h3{font-size:15px;margin:0 0 12px;display:flex;gap:10px;align-items:center}
 .pane h3 i{font-style:normal;background:var(--hot);color:var(--hot-ink);width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:22px}
-.opt{border:1.5px solid var(--line);background:var(--raised);color:var(--ink);border-radius:12px;padding:12px;font:700 14px "DM Sans";cursor:pointer;text-align:left}
-.opt small{display:block;font-weight:400;color:var(--muted);font-size:12px}
-.opt[aria-pressed="true"]{border-color:var(--hot);background:var(--hot-bg)}
-.result .model{font:700 24px Unbounded;margin:6px 0}
+.opt{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:16px;padding:14px 16px;font:800 22px "Bricolage Grotesque";letter-spacing:-.02em;cursor:pointer;text-align:left}
+.opt small{display:block;font:400 13px "DM Sans";color:var(--muted);letter-spacing:0}
+.opt[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.opt[aria-pressed="true"] small{color:inherit;opacity:.75}
+.result .model{font:800 26px "Bricolage Grotesque";margin:6px 0}
 .result .meta{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}
 .result .meta span{font:500 12px "Fira Code";background:var(--raised);border-radius:8px;padding:4px 9px}
 .result p{color:var(--muted);margin:0 0 16px;font-size:15px}
@@ -162,10 +166,10 @@ footer a{color:var(--ink);font-weight:700;text-decoration:none}
 
 <header>
   <div class="wrap bar">
-    <a class="logo" href="#top"><b>18+</b>LocalNSFW</a>
+    <a class="logo" href="#top"><b>&gt;_</b>localnsfw</a>
     <nav class="nav"><a href="#picker">Picker</a><a href="#install">Install</a><a href="#models">Models</a><a href="#quants">Quants</a><a href="#faq">FAQ</a></nav>
     <div class="right">
-      <a class="btn ink" href="https://x.com/intent/follow?screen_name=27_bishal" target="_blank" rel="noopener">Follow <span class="hide-xs">@27_bishal</span> ↗</a>
+      <a class="chip" href="https://x.com/27_bishal" target="_blank" rel="noopener"><i>B</i>@27_bishal</a>
       <button class="btn sq" id="theme" aria-label="Toggle dark mode">☾</button>
     </div>
   </div>
@@ -173,14 +177,13 @@ footer a{color:var(--ink);font-weight:700;text-decoration:none}
 
 <main class="wrap" id="top">
   <section class="hero">
-    <span class="tag">offline · free · no account</span>
-    <h1>Uncensored AI, running on <span>your own PC</span>.</h1>
-    <p>Tell us your GPU memory and your favourite app. Get the right model, the right size, and one command to copy. Your chats never leave your machine.</p>
+    <h1>run uncensored <span class="hl">NSFW</span> AI right on your own PC</h1>
+    <p>Pick your GPU memory and your app. We hand you the model that fits, the right quant, and one command to paste. Zero research, zero accounts.</p>
+    <div class="checks"><span>LM Studio or Ollama</span><span>Verified on Hugging Face</span><span>100% offline</span></div>
     <div class="cta">
-      <a class="btn hot" href="#picker">Find my model →</a>
-      <a class="btn" href="#install">How to install</a>
+      <a class="btn ink" href="#picker">Find my model →</a>
+      <a class="btn" href="#models">See all 4 models</a>
     </div>
-    <div class="pills"><span>LM Studio</span><span>Ollama</span><span>8–24 GB GPU</span><span>Mac &amp; CPU too</span></div>
   </section>
 
   <section id="picker">
