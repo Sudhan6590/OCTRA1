@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DeepSeek V4.1 Flash 1214 Uncensored — RawModels</title>
+<meta name="description" content="Where to use DeepSeek V4.1 Flash 1214 Uncensored for free: OpenCode, browser chat, open weights, API setup, limits and prices. By @27_bishal.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23111113'/><path d='M18 46V18h16a9 9 0 0 1 0 18H18M32 36l12 10' stroke='%23c6f432' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f4f1; --surface:#ffffff; --raised:#ebebe6; --ink:#111113; --muted:#62626a; --line:#dcdcd5;
+  --acid:#4d7c0f; --acid-bg:#ecfccb; --acid-ink:#ffffff; --hot:#c2410c; --hot-bg:#ffedd5; --cool:#1d4ed8; --cool-bg:#dbeafe;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0c0c0e; --surface:#141417; --raised:#1c1c20; --ink:#f2f2f0; --muted:#9a9aa3; --line:#26262c;
+    --acid:#c6f432; --acid-bg:#1f2a07; --acid-ink:#111113; --hot:#fb923c; --hot-bg:#2c1608; --cool:#93c5fd; --cool-bg:#0f1d38;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0c0c0e; --surface:#141417; --raised:#1c1c20; --ink:#f2f2f0; --muted:#9a9aa3; --line:#26262c;
+  --acid:#c6f432; --acid-bg:#1f2a07; --acid-ink:#111113; --hot:#fb923c; --hot-bg:#2c1608; --cool:#93c5fd; --cool-bg:#0f1d38;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;margin:0;letter-spacing:-.03em;line-height:1.1}
+code{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 16px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 14px Inter;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:var(--muted)}
+.btn.acid{background:var(--acid);border-color:var(--acid);color:var(--acid-ink)}
+.btn.ink{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.btn.sq{width:40px;height:40px;padding:0}
+@media (max-width:480px){.hide-xs{display:none}}
+
+header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar{height:60px;display:flex;align-items:center;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font:800 18px Sora;text-decoration:none;letter-spacing:-.03em}
+.logo svg{width:30px;height:30px}
+.bar .right{margin-left:auto;display:flex;gap:8px}
+
+.crumbs{font:500 13px "IBM Plex Mono";color:var(--muted);padding:26px 0 0}
+.crumbs a{text-decoration:none}.crumbs a:hover{color:var(--ink)}
+.hero{padding:18px 0 10px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tag{font:600 11px "IBM Plex Mono";padding:4px 9px;border-radius:6px}
+.t-new{background:var(--cool-bg);color:var(--cool)}.t-free{background:var(--acid-bg);color:var(--acid)}.t-unc{background:var(--hot-bg);color:var(--hot)}
+.hero h1{font-size:clamp(32px,6vw,58px)}
+.hero p{font-size:18px;color:var(--muted);max-width:680px;margin:16px 0 22px}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+
+.specs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:30px 0 10px}
+.spec{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.spec span{display:block;font:500 12px "IBM Plex Mono";color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.spec strong{display:block;font:700 17px Sora;margin-top:4px;letter-spacing:-.01em}
+@media (max-width:760px){.specs{grid-template-columns:1fr 1fr}}
+
+section{padding:42px 0 0}
+.label{font:500 12px "IBM Plex Mono";color:var(--muted);text-transform:uppercase;letter-spacing:.12em;display:flex;gap:10px;align-items:center;margin-bottom:12px}
+.label::before{content:"";width:18px;height:2px;background:var(--acid)}
+h2{font-size:clamp(24px,3.5vw,32px);margin-bottom:12px}
+.prose p{color:var(--muted);max-width:720px;margin:0 0 12px}
+.prose b{color:var(--ink)}
+
+.ways{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px}
+.way{min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.way .top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.way h3{font-size:19px}
+.way p{margin:0;color:var(--muted);font-size:14px;flex:1}
+.status{font:600 11px "IBM Plex Mono";padding:3px 8px;border-radius:6px;white-space:nowrap}
+.s-free{background:var(--acid-bg);color:var(--acid)}
+.s-ended{background:var(--hot-bg);color:var(--hot)}
+.s-open{background:var(--cool-bg);color:var(--cool)}
+.way.ended{border-style:dashed}
+.kv{font:500 12px "IBM Plex Mono";color:var(--muted);margin-bottom:-4px}
+.copy{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--raised)}
+.copy code{flex:1;min-width:0;padding:9px 12px;font-size:13px;overflow-x:auto;white-space:nowrap}
+.copy button{border:0;background:var(--ink);color:var(--bg);font:600 12px Inter;padding:0 14px;cursor:pointer}
+.way .btn{align-self:flex-start;padding:8px 12px;font-size:13px}
+@media (max-width:760px){.ways{grid-template-columns:1fr}}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:8px 0 14px}
+.step{border-top:2px solid var(--ink);padding-top:12px}
+.step b{font:600 12px "IBM Plex Mono";color:var(--acid)}
+.step h3{font-size:17px;margin:4px 0}
+.step p{margin:0;color:var(--muted);font-size:14px}
+@media (max-width:700px){.steps{grid-template-columns:1fr}}
+.code{background:#08080a;color:#e4e4e7;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.code .ch{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid #26262c;font:500 12px "IBM Plex Mono";color:#9a9aa3}
+.code .ch button{background:#c6f432;color:#111113;border:0;border-radius:8px;padding:6px 12px;font:600 12px Inter;cursor:pointer}
+.code pre{margin:0;padding:16px 18px;overflow-x:auto;font:13px/1.7 "IBM Plex Mono"}
+.code .k{color:#c6f432}.code .s{color:#fbbf24}
+
+.table{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.row{display:grid;grid-template-columns:200px 1fr;gap:16px;padding:14px 18px;border-bottom:1px solid var(--line);font-size:15px}
+.row:last-child{border:0}
+.row span{font:500 13px "IBM Plex Mono";color:var(--muted)}
+@media (max-width:600px){.row{grid-template-columns:1fr;gap:2px}}
+.note{margin-top:12px;font-size:14px;color:var(--hot);background:var(--hot-bg);border-radius:10px;padding:10px 14px}
+
+details{border-top:1px solid var(--line)}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:16px 0;font:600 17px Sora;display:flex;justify-content:space-between;gap:12px;letter-spacing:-.01em}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"↓";color:var(--acid);transition:transform .2s}
+details[open] summary::after{transform:rotate(180deg)}
+details p{margin:0 0 16px;color:var(--muted);max-width:760px}
+
+.more{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.more a{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;text-decoration:none;display:flex;flex-direction:column;gap:6px}
+.more a:hover{border-color:var(--muted)}
+.more h3{font-size:16px}
+.more p{margin:0;color:var(--muted);font-size:13px}
+
+.band{margin:50px 0;border-radius:22px;padding:32px 26px;background:var(--acid);color:var(--acid-ink);display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center}
+.band h2{margin:0;font-size:clamp(22px,3.4vw,32px)}
+.band p{margin:6px 0 0;opacity:.8}
+.band .btn{background:var(--acid-ink);color:var(--acid);border-color:var(--acid-ink)}
+@media (max-width:640px){.band{grid-template-columns:1fr}}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+footer a{color:var(--ink);font-weight:600;text-decoration:none}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,16px);opacity:0;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:600;font-size:14px;transition:.2s;pointer-events:none;z-index:50}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="/"><svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="currentColor"/><path d="M18 46V18h16a9 9 0 0 1 0 18H18M32 36l12 10" stroke="#c6f432" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>RawModels</a>
+    <div class="right">
+      <a class="btn ink" href="https://x.com/intent/follow?screen_name=27_bishal" target="_blank" rel="noopener">Follow <span class="hide-xs">@27_bishal</span> ↗</a>
+      <button class="btn sq" id="theme" aria-label="Toggle dark mode">☾</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="crumbs"><a href="/">RawModels</a> / <a href="/#index">Index</a> / DeepSeek V4.1 Flash 1214</div>
+
+  <section class="hero" style="padding-top:18px">
+    <div class="tags"><span class="tag t-new">NEW · 14 DEC</span><span class="tag t-free">FREE ON OPENCODE</span><span class="tag t-unc">UNCENSORED</span></div>
+    <h1>DeepSeek V4.1 Flash 1214 Uncensored</h1>
+    <p>The uncensored build of DeepSeek's newest V4.1 Flash, released 14 Dec 2026. Use it free inside OpenCode, try it in your browser with no account, or download the open weights.</p>
+    <div class="cta">
+      <a class="btn acid" href="#ways">Ways to use it free ↓</a>
+      <a class="btn" href="https://huggingface.co/OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored" target="_blank" rel="noopener">Weights on Hugging Face ↗</a>
+    </div>
+    <div class="specs">
+      <div class="spec"><span>Free on</span><strong>OpenCode</strong></div>
+      <div class="spec"><span>Context</span><strong>1.05M</strong></div>
+      <div class="spec"><span>Released</span><strong>14 Dec 2026</strong></div>
+      <div class="spec"><span>License</span><strong>MIT · open</strong></div>
+    </div>
+  </section>
+
+  <section class="prose">
+    <div class="label">About</div>
+    <h2>What is it?</h2>
+    <p>DeepSeek released <b>V4.1 Flash 1214</b> on 14 Dec 2026 as the follow-up to the 1017 build. This version is <b>OpenUncensored's</b> build of the same weights with refusals removed.</p>
+    <p>Text in, text out, with <b>thinking turned on</b> by default. It has a 1.05M-token context window — but free routes usually cap it lower.</p>
+  </section>
+
+  <section id="ways">
+    <div class="label">Free routes</div>
+    <h2>Where to use it for $0</h2>
+    <div class="ways">
+      <article class="way">
+        <div class="top"><h3>OpenCode</h3><span class="status s-free">FREE · LIMITED TIME</span></div>
+        <p>Free inside the OpenCode coding agent. Pick the free DeepSeek V4.1 Flash in OpenCode Zen. Capped at 200K context and 32K output, and it only works inside the OpenCode app — not as a raw API.</p>
+        <div class="kv">install</div>
+        <div class="copy"><code>npm i -g opencode-ai && opencode</code><button data-copy="npm i -g opencode-ai && opencode">Copy</button></div>
+        <div class="kv">model id</div>
+        <div class="copy"><code>deepseek-v4.1-flash-free</code><button data-copy="deepseek-v4.1-flash-free">Copy</button></div>
+        <a class="btn" href="https://opencode.ai/docs/zen/" target="_blank" rel="noopener">OpenCode Zen ↗</a>
+      </article>
+      <article class="way">
+        <div class="top"><h3>Unrestrictable</h3><span class="status s-open">NO ACCOUNT</span></div>
+        <p>Chat with the abliterated 1214 build right in your browser. 5 free turns with no account, then 5 messages a day once you sign in.</p>
+        <a class="btn" href="https://unrestrictable.ai/chat?model=deepseek-v4.1-flash-1214-abliterated" target="_blank" rel="noopener">Open chat ↗</a>
+      </article>
+      <article class="way">
+        <div class="top"><h3>Run it yourself</h3><span class="status s-open">MIT · OPEN WEIGHTS</span></div>
+        <p>Weights are on Hugging Face, with GGUF builds from AtomicChat. It's a very large mixture-of-experts model — you need lots of RAM or a multi-GPU rig.</p>
+        <a class="btn" href="https://huggingface.co/OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored" target="_blank" rel="noopener">Hugging Face ↗</a>
+      </article>
+      <article class="way ended">
+        <div class="top"><h3>Experiential Labs API</h3><span class="status s-ended">PROMO LIKELY ENDED</span></div>
+        <p>Was $0 on the <code>:free</code> model ID during a ~2-day launch promo announced 15 Dec (ending around 17 Dec). Check if it's still on. Needs sign-in and a payment method; zero data retention on the free route.</p>
+        <div class="kv">base url</div>
+        <div class="copy"><code>https://api.experientiallabs.ai/v1</code><button data-copy="https://api.experientiallabs.ai/v1">Copy</button></div>
+        <div class="kv">model id</div>
+        <div class="copy"><code>deepseek-v4.1-flash-1214-uncensored:free</code><button data-copy="deepseek-v4.1-flash-1214-uncensored:free">Copy</button></div>
+        <a class="btn" href="https://platform.experientiallabs.ai/models/deepseek-v4.1-flash-1214-uncensored" target="_blank" rel="noopener">Check the model page ↗</a>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <div class="label">API quickstart</div>
+    <h2>Call it with any OpenAI client</h2>
+    <div class="steps">
+      <div class="step"><b>01</b><h3>Sign in</h3><p>Open Experiential Labs and sign in with Google, GitHub or email.</p></div>
+      <div class="step"><b>02</b><h3>Make a key</h3><p>Settings → API Keys → create one. Save it as <code>EXPLABS_API_KEY</code>.</p></div>
+      <div class="step"><b>03</b><h3>Send a request</h3><p>Use the base URL and model ID below. Drop <code>:free</code> once the promo is over.</p></div>
+    </div>
+    <div class="code">
+      <div class="ch"><span>bash · curl</span><button id="copycode">Copy</button></div>
+<pre id="snippet"><span class="k">curl</span> https://api.experientiallabs.ai/v1/chat/completions \
+  -H <span class="s">"Authorization: Bearer $EXPLABS_API_KEY"</span> \
+  -H <span class="s">"Content-Type: application/json"</span> \
+  -d <span class="s">'{"model": "deepseek-v4.1-flash-1214-uncensored:free",
+       "messages": [{"role": "user", "content": "Hello"}]}'</span></pre>
+    </div>
+  </section>
+
+  <section>
+    <div class="label">Price & limits</div>
+    <h2>What it costs</h2>
+    <div class="table">
+      <div class="row"><span>OpenCode free tier</span><div>$0 · 200K context · 32K output · OpenCode app only</div></div>
+      <div class="row"><span>Exp. Labs promo</span><div>200M input + 50M output tokens total · 50M in / 10M out per day · 15M in / 3M out per hour</div></div>
+      <div class="row"><span>Exp. Labs after promo</span><div>$0.23 per 1M input · $0.022 per 1M cached input · $0.90 per 1M output</div></div>
+      <div class="row"><span>Browser chat</span><div>5 turns with no account, then 5 messages/day signed in</div></div>
+    </div>
+    <div class="note">Free offers change fast. Always check the provider's page before you build on one.</div>
+  </section>
+
+  <section>
+    <div class="label">FAQ</div>
+    <h2>Questions</h2>
+    <details><summary>Is it really free?</summary><p>Inside OpenCode, yes — for a limited time, with a 200K context cap. The Experiential Labs API promo was only about two days, so it has likely ended; after that it's paid per token.</p></details>
+    <details><summary>How is it different from the 1017 build?</summary><p>1214 is DeepSeek's newer update of V4.1 Flash. The uncensored build applies the same refusal removal to the new weights.</p></details>
+    <details><summary>Uncensored or abliterated — what's the difference?</summary><p>Both remove refusals. "Abliterated" is a specific technique that edits the weights directly; "uncensored" here is OpenUncensored's build. The browser chat uses the abliterated version.</p></details>
+    <details><summary>Can I run it on my PC?</summary><p>Only with serious hardware. It's a very large MoE model, so even GGUF versions need a lot of RAM or several GPUs. For normal PCs, use OpenCode or the browser chat instead.</p></details>
+    <details><summary>Is anything off-limits?</summary><p>Yes. Fewer refusals isn't permission to break the law or a provider's terms. What you create is your responsibility.</p></details>
+  </section>
+
+  <section>
+    <div class="label">Similar</div>
+    <h2>More uncensored models</h2>
+    <div class="more">
+      <a href="/#index"><h3>DeepSeek V4.1 Flash Uncensored</h3><p>Free API on One AI API Key — 100 requests + 3M tokens a day.</p></a>
+      <a href="/#index"><h3>DeepSeek V3.2 Uncensored</h3><p>10 free browser turns a day, no account.</p></a>
+      <a href="/#index"><h3>Nemotron 3 Ultra 550B</h3><p>Huge NVIDIA model on a free API lane. Sometimes down.</p></a>
+      <a href="/#index"><h3>GLM-5.3 Uncensored</h3><p>Heavy reasoning and code model, free daily tokens.</p></a>
+    </div>
+  </section>
+
+  <div class="band">
+    <div><h2>New uncensored drops, first.</h2><p>Free models come and go in days. Follow so you catch them in time.</p></div>
+    <a class="btn" href="https://x.com/intent/follow?screen_name=27_bishal" target="_blank" rel="noopener">Follow @27_bishal ↗</a>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Checked 18 Dec 2026 · RawModels is independent and not affiliated with any provider.</span>
+    <span>Made by <a href="https://x.com/27_bishal" target="_blank" rel="noopener">@27_bishal</a></span>
+  </div>
+</footer>
+<div class="toast" id="toast">Copied!</div>
+
+<script>
+const $=s=>document.querySelector(s);
+function toast(){const t=$("#toast");t.classList.add("show");setTimeout(()=>t.classList.remove("show"),1300)}
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-copy]");if(!b)return;try{await navigator.clipboard.writeText(b.dataset.copy)}catch(err){}toast()});
+$("#copycode").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("#snippet").innerText)}catch(e){}toast()});
+const root=document.documentElement;
+try{const t=localStorage.getItem("rm-theme");if(t)root.dataset.theme=t}catch(e){}
+$("#theme").addEventListener("click",()=>{const d=root.dataset.theme?root.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;root.dataset.theme=d?"light":"dark";try{localStorage.setItem("rm-theme",root.dataset.theme)}catch(e){}});
+</script>
+</body>
+</html>

@@ -274,6 +274,7 @@ footer a{color:var(--ink);font-weight:600;text-decoration:none}
 <script>
 // type: free | paid | local
 const M=[
+ {n:"DeepSeek V4.1 Flash 1214 Uncensored",p:"OpenCode",t:"free",d:"Newest DeepSeek (14 Dec), uncensored. Free in OpenCode, browser chat, open weights.",ctx:"1.05M",q:"Free in OpenCode (200K cap)",u:"/deepseek-v4-1-flash-1214-uncensored/",cta:"Full guide",local:1},
  {n:"DeepSeek V4.1 Flash Uncensored",p:"One AI API Key",t:"free",d:"Fast long-context model for chat and coding.",ctx:"1.05M",q:"100 req + 3M tokens/day (shared)",u:"https://oneaiapikey.com/models/dealignai-deepseek-v4-1-flash-uncensored-fp8/",cta:"Get API key",top:1},
  {n:"GLM-5.3 Uncensored",p:"One AI API Key",t:"free",d:"Heavyweight model for reasoning and code.",ctx:"1.05M",q:"100 req + 3M tokens/day (shared)",u:"https://oneaiapikey.com/models/dealignai-glm-5-3-uncensored-fp8",cta:"Get API key",top:2},
  {n:"Qwen3.8 27B Uncensored",p:"Inferway",t:"free",d:"Mid-size model for chat, vision and code.",ctx:"256K",q:"1.5M free tokens/day",u:"https://inferway.ai/model/qwen3.8-27b-uncensored",cta:"Get API key",top:3},
@@ -306,7 +307,7 @@ $("#grid").innerHTML=M.map((m,i)=>`
     <div class="top"><span class="prov">${m.p}</span><span class="badge ${BADGE[m.t][0]}">${BADGE[m.t][1]}</span></div>
     <h3>${esc(m.n)}</h3><p>${esc(m.d)}</p>
     <div class="spec"><span>${m.ctx}</span><span>${esc(m.q)}</span></div>
-    <div class="act"><button class="btn" data-i="${i}">Specs</button><a class="btn acid" href="${m.u}" target="_blank" rel="noopener">${m.cta} ↗</a></div>
+    <div class="act"><button class="btn" data-i="${i}">Specs</button><a class="btn acid" href="${m.u}"${m.local?"":` target="_blank" rel="noopener"`}>${m.cta} ${m.local?"→":"↗"}</a></div>
   </article>`).join("");
 const cards=[...$("#grid").children];
 
