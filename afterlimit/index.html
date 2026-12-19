@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AfterLimit — keep coding at 100%</title>
+<meta name="description" content="Usage limit hit 100%? Keep Claude Code, Codex, Antigravity and Grok Bot working on a free local uncensored model with Ollama. Unofficial guide by @27_bishal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3efe6;--paper:#fbf9f4;--ink:#14211f;--muted:#5d6b67;--line:#d9d2c3;
+  --teal:#0f766e;--teal-soft:#d5ebe6;--coral:#e2553d;--coral-soft:#fbe1d9;
+  --code:#14211f;--code-ink:#e8f3ef;--shadow:0 1px 0 #d9d2c3,0 10px 30px -18px rgba(20,33,31,.35);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1716;--paper:#16201f;--ink:#e9f0ed;--muted:#97a8a3;--line:#263533;
+  --teal:#3cc7b4;--teal-soft:#123532;--coral:#ff7a62;--coral-soft:#3a1f1a;
+  --code:#0a1110;--code-ink:#d9efe8;--shadow:0 1px 0 #263533,0 10px 30px -18px rgba(0,0,0,.8);
+}}
+:root[data-theme="dark"]{
+  --bg:#0f1716;--paper:#16201f;--ink:#e9f0ed;--muted:#97a8a3;--line:#263533;
+  --teal:#3cc7b4;--teal-soft:#123532;--coral:#ff7a62;--coral-soft:#3a1f1a;
+  --code:#0a1110;--code-ink:#d9efe8;--shadow:0 1px 0 #263533,0 10px 30px -18px rgba(0,0,0,.8);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "DM Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:"Bricolage Grotesque",sans-serif;letter-spacing:-.02em;margin:0}
+code,.mono{font-family:"DM Mono",ui-monospace,monospace}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:14px;height:62px}
+.logo{display:flex;align-items:center;gap:9px;font:800 20px "Bricolage Grotesque";text-decoration:none}
+.logo i{width:28px;height:16px;border:2px solid var(--ink);border-radius:4px;position:relative;display:inline-block}
+.logo i:before{content:"";position:absolute;inset:2px;right:2px;background:var(--coral);border-radius:1px}
+.logo i:after{content:"";position:absolute;right:-5px;top:4px;width:3px;height:5px;background:var(--ink);border-radius:0 1px 1px 0}
+.links{display:flex;gap:18px;margin-left:auto;font-size:14px;font-weight:500}
+.links a{text-decoration:none;color:var(--muted)}.links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--ink);border-radius:999px;padding:8px 15px;font:600 14px "DM Sans";background:var(--ink);color:var(--bg);text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn.ghost{background:transparent;color:var(--ink)}
+.icon-btn{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;font-size:16px}
+/* hero */
+.hero{padding:64px 20px 40px;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.hero>*{min-width:0}
+.tag{display:inline-flex;gap:8px;align-items:center;font:500 12.5px "DM Mono";text-transform:uppercase;letter-spacing:.06em;color:var(--teal);background:var(--teal-soft);padding:6px 12px;border-radius:999px}
+h1{font-size:clamp(40px,6.4vw,76px);line-height:.98;font-weight:800;margin:18px 0 18px}
+h1 .strike{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--coral);text-decoration-thickness:6px}
+h1 em{font-style:normal;color:var(--teal)}
+.lead{font-size:18.5px;color:var(--muted);max-width:560px;margin:0 0 26px}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.meter{background:var(--paper);border:1.5px solid var(--line);border-radius:22px;padding:24px;box-shadow:var(--shadow)}
+.meter .row{display:flex;justify-content:space-between;font:500 13px "DM Mono";color:var(--muted)}
+.bar{height:22px;border-radius:8px;background:var(--bg);border:1.5px solid var(--line);margin:10px 0 6px;overflow:hidden}
+.bar span{display:block;height:100%;width:0;background:var(--coral);border-radius:6px;transition:width 2.2s cubic-bezier(.3,.7,.2,1),background .4s}
+.meter .big{font:800 64px/1 "Bricolage Grotesque";margin:16px 0 4px;transition:color .4s}
+.meter .state{font-size:14px;color:var(--muted);min-height:44px}
+.meter.local .bar span{background:var(--teal)}
+.meter.local .big{color:var(--teal)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1.5px solid var(--line);margin-top:18px;padding-top:16px;text-align:center}
+.stats b{display:block;font:800 26px "Bricolage Grotesque"}
+.stats small{color:var(--muted);font-size:12.5px}
+/* sections */
+section{padding:46px 0}
+.sh{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:22px}
+.sh .n{font:500 13px "DM Mono";color:var(--coral)}
+h2{font-size:clamp(30px,4vw,44px);font-weight:800;line-height:1.05}
+.sh p{color:var(--muted);margin:6px 0 0;max-width:560px}
+/* agent picker */
+.agents{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+.agent{min-width:0;text-align:left;background:var(--paper);border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;cursor:pointer;color:var(--ink);font:inherit;transition:.15s}
+.agent b{display:block;font:700 18px "Bricolage Grotesque"}
+.agent small{color:var(--muted);font-size:12.5px}
+.agent[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.agent[aria-pressed="true"] small{color:color-mix(in srgb,var(--bg) 70%,transparent)}
+.guide{display:grid;grid-template-columns:300px 1fr;gap:22px;align-items:start}
+.guide>*{min-width:0}
+.side{position:sticky;top:80px;background:var(--paper);border:1.5px solid var(--line);border-radius:18px;padding:18px}
+.side h3{font-size:22px;margin-bottom:6px}
+.side p{font-size:14.5px;color:var(--muted);margin:0 0 14px}
+.label{font:500 11.5px "DM Mono";letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:12px 0 6px}
+.seg{display:flex;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:3px}
+.seg button{flex:1;border:0;background:transparent;padding:8px;border-radius:9px;font:600 13.5px "DM Sans";color:var(--muted);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--paper);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.cur{background:var(--teal-soft);border-radius:12px;padding:10px 12px;font-size:13px}
+.cur code{display:block;word-break:break-all;font-size:12.5px;color:var(--teal);font-weight:500}
+.cur a{font-size:12.5px;color:var(--muted)}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.step{counter-increment:s;position:relative;padding:0 0 22px 52px}
+.step:before{content:counter(s);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;font:700 15px "Bricolage Grotesque";background:var(--paper)}
+.step:after{content:"";position:absolute;left:17px;top:40px;bottom:4px;width:1.5px;background:var(--line)}
+.step:last-child:after{display:none}
+.step.hot:before{background:var(--coral);border-color:var(--coral);color:#fff}
+.step h3{font-size:20px;line-height:1.3;padding-top:4px}
+.step p{margin:4px 0 10px;color:var(--muted);font-size:15px}
+.step p code{overflow-wrap:anywhere;background:var(--paper);border:1px solid var(--line);padding:1px 5px;border-radius:5px;font-size:13px;color:var(--ink)}
+.cmd{background:var(--code);color:var(--code-ink);border-radius:14px;overflow:hidden;margin:6px 0 4px}
+.cmd .top{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;font:500 11.5px "DM Mono";letter-spacing:.06em;color:color-mix(in srgb,var(--code-ink) 55%,transparent);border-bottom:1px solid rgba(255,255,255,.08)}
+.cmd .top button{background:rgba(255,255,255,.1);border:0;color:var(--code-ink);font:500 11.5px "DM Mono";padding:4px 10px;border-radius:6px;cursor:pointer}
+.cmd pre{margin:0;padding:14px;overflow-x:auto;font:13.5px/1.6 "DM Mono";white-space:pre-wrap;word-break:break-word}
+.note{background:var(--coral-soft);border-radius:12px;padding:10px 14px;font-size:14px;margin-top:8px}
+/* models */
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1.5px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:7px 14px;font:600 13.5px "DM Sans";cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+.models{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.model{min-width:0;background:var(--paper);border:1.5px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.model.on{border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-soft)}
+.model .ram{display:flex;gap:6px;flex-wrap:wrap}
+.pill{font:500 11.5px "DM Mono";padding:3px 8px;border-radius:6px;background:var(--bg);border:1px solid var(--line)}
+.pill.best{background:var(--coral-soft);border-color:transparent;color:var(--coral)}
+.model h3{font-size:19px}
+.model p{margin:0;font-size:14px;color:var(--muted);flex:1}
+.model code{font-size:12px;word-break:break-all;color:var(--muted)}
+.model button{margin-top:4px}
+.model.on button{background:var(--teal);border-color:var(--teal)}
+/* faq */
+.faq{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+details{background:var(--paper);border:1.5px solid var(--line);border-radius:16px;padding:16px 18px;min-width:0}
+summary{cursor:pointer;font:700 17px "Bricolage Grotesque";list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font:500 20px "DM Mono";color:var(--coral)}
+details[open] summary:after{content:"–"}
+details p{margin:10px 0 0;color:var(--muted);font-size:15px}
+/* follow */
+.band{background:var(--ink);color:var(--bg);border-radius:26px;padding:34px;display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.band h2{font-size:clamp(26px,3.4vw,38px)}
+.band p{margin:6px 0 0;opacity:.75}
+.band .btn{background:var(--bg);color:var(--ink);border-color:var(--bg)}
+footer{padding:30px 0 50px;color:var(--muted);font-size:13.5px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);opacity:0;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font:600 14px "DM Sans";transition:.25s;pointer-events:none;z-index:50}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;padding-top:40px;gap:30px}
+  .guide{grid-template-columns:1fr}
+  .side{position:static}
+  .agents{grid-template-columns:repeat(2,1fr)}
+  .faq{grid-template-columns:1fr}
+  .links a.hide-m{display:none}
+}
+@media (max-width:520px){
+  .links{display:none}
+  nav .btn{margin-left:auto;padding:7px 12px}
+  .band{padding:24px}
+  .step{padding-left:46px}
+}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#top"><i></i>AfterLimit</a>
+  <div class="links"><a href="#agents">Agents</a><a href="#models">Models</a><a href="#faq" class="hide-m">FAQ</a></div>
+  <a class="btn" href="https://x.com/intent/follow?screen_name=27_bishal" target="_blank" rel="noopener">Follow @27_bishal</a>
+  <button class="icon-btn" id="theme" aria-label="Toggle theme">◐</button>
+</div></nav>
+
+<main id="top">
+<div class="wrap hero">
+  <div>
+    <span class="tag">● Free · local · uncensored</span>
+    <h1>Usage at <span class="strike">100%</span>?<br>Keep <em>shipping.</em></h1>
+    <p class="lead">When Claude Code, Codex, Antigravity or Grok Bot run out of usage, point them at a free uncensored model running on your own computer. No meter, no reset timer, no API bill. Setup takes about 10 minutes.</p>
+    <div class="cta">
+      <a class="btn" href="#agents">Pick your agent ↓</a>
+      <a class="btn ghost" href="#models">Find a model for my RAM</a>
+    </div>
+  </div>
+  <div class="meter" id="meter" aria-live="polite">
+    <div class="row"><span id="mlabel">Weekly usage</span><span id="mpct">0%</span></div>
+    <div class="bar"><span id="mbar"></span></div>
+    <div class="big" id="mbig">0%</div>
+    <div class="state" id="mstate">Watching your plan limit…</div>
+    <div class="stats">
+      <div><b>4</b><small>agents</small></div>
+      <div><b>10</b><small>models</small></div>
+      <div><b>8 GB</b><small>min RAM</small></div>
+    </div>
+  </div>
+</div>
+
+<section id="agents"><div class="wrap">
+  <div class="sh">
+    <div><div class="n">01 / the switch</div><h2>Which agent hit the wall?</h2>
+    <p>Pick it, pick your OS, follow the steps. Every command updates to the model you choose below.</p></div>
+  </div>
+  <div class="agents" id="agentBtns"></div>
+  <div class="guide">
+    <aside class="side">
+      <h3 id="aName"></h3>
+      <p id="aIntro"></p>
+      <div class="label">Your computer</div>
+      <div class="seg" id="osSeg">
+        <button data-os="win" aria-pressed="false">Windows</button>
+        <button data-os="mac" aria-pressed="true">Mac / Linux</button>
+      </div>
+      <div class="label">Model in commands</div>
+      <div class="cur"><code id="curModel"></code><span id="curRam"></span> · <a href="#models">change</a></div>
+    </aside>
+    <ol class="steps" id="steps"></ol>
+  </div>
+</div></section>
+
+<section id="models"><div class="wrap">
+  <div class="sh">
+    <div><div class="n">02 / the brain</div><h2>Models that fit your RAM</h2>
+    <p>"Abliterated" and "heretic" builds are community versions with the refusals removed. Bigger means smarter and slower. Tap one to use it in the steps above.</p></div>
+    <div class="filters" id="ramF"></div>
+  </div>
+  <div class="models" id="modelGrid"></div>
+  <p class="mono" style="font-size:12.5px;color:var(--muted);margin-top:14px">Sizes are approximate download sizes. Model tags change often; if a pull fails, search the name on ollama.com.</p>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <div class="sh"><div><div class="n">03 / honest answers</div><h2>Before you start</h2></div></div>
+  <div class="faq">
+    <details open><summary>Is it actually unlimited?</summary><p>For usage, yes. The model runs on your hardware, so nothing counts your messages and nothing resets. The real limit is speed, which depends on your GPU and RAM.</p></details>
+    <details><summary>Will it be as good as Claude or GPT?</summary><p>No, and it is better to know that upfront. Local models are weaker on hard reasoning. They are good enough for small fixes, refactors, scripts and docs until your plan resets.</p></details>
+    <details><summary>What does "uncensored" mean here?</summary><p>These are community builds where the model's built-in refusals were removed. The agent's own safety rails, such as approval prompts and sandboxing, still work the same way.</p></details>
+    <details><summary>Does my code get uploaded anywhere?</summary><p>No. Ollama serves the model on localhost. Just avoid any model tag ending in <code>:cloud</code>, because those run on Ollama's servers.</p></details>
+    <details><summary>Why set 64k context?</summary><p>Agents send whole files and tool outputs to the model. Ollama's default window is much smaller, and the agent breaks when it overflows. Each guide shows where to raise it.</p></details>
+    <details><summary>Can I switch back later?</summary><p>Yes. The local setup only affects the session you start with the local command. When your limit resets, exit and start the agent normally.</p></details>
+  </div>
+</div></section>
+
+<div class="wrap">
+  <div class="band">
+    <div><h2>More free AI tricks every week</h2><p>Limits, free credits, local models. Follow on X so you don't miss the next one.</p></div>
+    <a class="btn" href="https://x.com/intent/follow?screen_name=27_bishal" target="_blank" rel="noopener">Follow @27_bishal on X</a>
+  </div>
+  <footer>
+    <span>Made by <a href="https://x.com/27_bishal" target="_blank" rel="noopener">@27_bishal</a>. Independent guide, not affiliated with Anthropic, OpenAI, Google, xAI or Ollama.</span>
+    <span>Commands checked Dec 2026. App menus change, so check the official docs if a step looks different.</span>
+  </footer>
+</div>
+</main>
+<div class="toast" id="toast">Copied</div>
+
+<script>
+const MODELS=[
+ {id:"huihui_ai/qwen3.5-abliterated:4B",n:"Qwen3.5 4B abliterated",ram:8,dl:"3.3 GB",ctx:"256K",best:1,d:"Lightest pick that still handles agent tool calls. Start here on 8 GB laptops."},
+ {id:"hf.co/mradermacher/Qwen3.5-4B-SOMPOA-heresy-v2-GGUF:Q4_K_M",n:"Qwen3.5 4B heresy v2",ram:8,dl:"3.1 GB",ctx:"256K",d:"Another 4B uncensored build, pulled straight from Hugging Face."},
+ {id:"huihui_ai/qwen3.5-abliterated:9b",n:"Qwen3.5 9B abliterated",ram:16,dl:"6.6 GB",ctx:"256K",best:1,d:"The default here. Good balance of speed and smarts on most 16 GB machines."},
+ {id:"huihui_ai/gemma-4-abliterated:12b",n:"Gemma 4 12B abliterated",ram:16,dl:"7.6 GB",ctx:"128K",d:"Strong writer, good for docs and explanations alongside code."},
+ {id:"huihui_ai/Qwen3.8-abliterated:27b",n:"Qwen3.8 27B abliterated",ram:32,dl:"17.7 GB",ctx:"256K",best:1,d:"A big step up in reasoning if you have 32 GB of RAM or a large GPU."},
+ {id:"huihui_ai/gpt-oss-abliterated:20b",n:"gpt-oss 20B abliterated",ram:32,dl:"13.8 GB",ctx:"128K",d:"Same family Codex uses in --oss mode, so it fits Codex well."},
+ {id:"huihui_ai/Qwen3.6-abliterated:35b",n:"Qwen3.6 35B-A3B abliterated",ram:32,dl:"23.9 GB",ctx:"256K",d:"Mixture-of-experts: large model, but fast because few weights run per token."},
+ {id:"huihui_ai/glm-4.7-flash-abliterated",n:"GLM-4.7 Flash abliterated",ram:32,dl:"18.8 GB",ctx:"198K",d:"Quick and capable at coding, with a long context window."},
+ {id:"huihui_ai/Qwen3.8-abliterated:27b-q8_0",n:"Qwen3.8 27B (Q8)",ram:64,dl:"30.0 GB",ctx:"256K",best:1,d:"Higher-precision 27B. Noticeably sharper if you have the memory."},
+ {id:"huihui_ai/qwen3-coder-next-abliterated",n:"Qwen3 Coder Next abliterated",ram:64,dl:"51.7 GB",ctx:"256K",d:"Coding specialist. Needs about 54 GB at 64k context."}
+];
+const OS={win:"POWERSHELL",mac:"TERMINAL"};
+const install={t:"Install Ollama",p:"Free app that runs models on your own computer. Already installed? Update it, because older versions can't load some newer models.",
+  c:{win:"irm https://ollama.com/install.ps1 | iex",mac:"curl -fsSL https://ollama.com/install.sh | sh"}};
+const ctx={t:"Raise the context to 64k",
+  p:{win:"Run this, then quit Ollama from the taskbar tray and open it again from the Start menu.",mac:"Mac: click the Ollama menu bar icon → Settings → drag Context length to 64k. Linux: run <code>sudo systemctl edit ollama</code>, add <code>Environment=\"OLLAMA_CONTEXT_LENGTH=65536\"</code> under <code>[Service]</code>, then <code>sudo systemctl restart ollama</code>."},
+  c:{win:"[Environment]::SetEnvironmentVariable('OLLAMA_CONTEXT_LENGTH', '65536', 'User')",mac:null}};
+const pull={t:"Download the model",p:"One-time download. After this it works fully offline.",c:{win:"ollama pull {M}",mac:"ollama pull {M}"}};
+const claudeRun={win:'$env:CLAUDE_CODE_MAX_CONTEXT_TOKENS="60000"; ollama launch claude --model {M}',mac:"CLAUDE_CODE_MAX_CONTEXT_TOKENS=60000 ollama launch claude --model {M}"};
+const AGENTS=[
+ {k:"claude",n:"Claude Code",by:"Anthropic",intro:"At 100% Claude Code pauses until your limit resets. Ollama can launch the same Claude Code CLI on a local model instead.",
+  steps:[install,ctx,pull,
+   {t:"Test it once now",p:"Run this in your project folder and ask: <em>what files are in this folder?</em> If it lists them, you're ready.",c:claudeRun},
+   {t:"At 100%, switch",hot:1,p:"Type <code>/exit</code> in the stuck session, run the same command in the same folder, and tell it what you were working on. It starts a fresh chat on your local model.",c:null,
+    note:"Limit reset? Type /exit and run plain <b>claude</b>. The local model was only for that one session."}]},
+ {k:"codex",n:"Codex",by:"OpenAI",intro:"Codex has a built-in open-source mode. One flag runs the same CLI against Ollama, without ChatGPT login or plan limits.",
+  steps:[install,ctx,pull,
+   {t:"Test it once now",p:"Run this in your project folder and ask what files are in it. No <code>codex</code> command yet? Install the CLI first with <code>npm i -g @openai/codex</code>.",c:{win:"codex --oss --local-provider ollama -m {M} -c model_context_window=65536",mac:"codex --oss --local-provider ollama -m {M} -c model_context_window=65536"}},
+   {t:"At 100%, switch",hot:1,p:"Type <code>/exit</code>, rerun the command above in the same folder, and describe where you left off. <code>/status</code> shows which model is active.",c:null,
+    note:"Limit reset? /exit and run plain <b>codex</b>. Local mode only happens when you pass --oss."}]},
+ {k:"antigravity",n:"Antigravity",by:"Google",intro:"Antigravity's own agent can't use local models. The trick: add Cline as a second agent in the same IDE and point it at Ollama.",
+  steps:[install,pull,
+   {t:"Install Cline in Antigravity",p:"In the Antigravity IDE open Extensions (Ctrl/Cmd + Shift + X), search <b>Cline</b> and install it. If you only use the Antigravity app, install the free Antigravity IDE and open the same project there.",c:null},
+   {t:"Point Cline at Ollama",p:"Open Cline and choose to use your own API key (no account needed). Set API Provider: <b>Ollama</b>, Model: <code>{M}</code>, Context Window: <b>65536</b>. Leave the custom base URL off. Send one test message.",c:null},
+   {t:"At 100%, hand off",hot:1,p:"Before you run out, ask the Antigravity agent to write a handoff file. At 100%, open Cline and tell it: <em>Read HANDOFF.md and continue.</em>",c:{win:"Write HANDOFF.md with: the goal, what is finished, the files that matter, and the next steps.",mac:"Write HANDOFF.md with: the goal, what is finished, the files that matter, and the next steps."},lbl:"PROMPT",
+    note:"Limit reset? Go back to the Antigravity agent panel. Cline keeps running locally whenever you need it."}]},
+ {k:"grok",n:"Grok Bot",by:"xAI",intro:"Grok Bot can't swap its own model and stops at 100%. So, while you still have usage, let it build a local backup agent on your PC and leave a handoff file.",
+  steps:[
+   {t:"Allow it to run commands on your PC",p:"In the Grok Bot desktop app, open its computer / execution settings and keep it on <b>ask every time</b>. Approve each command once. Do this at around 70–80%, because setup also uses usage. Menu names can differ by version.",c:null},
+   {t:"Paste this setup prompt",p:"It installs Ollama, the model and Claude Code, copies your work locally and writes HANDOFF.md. If it says local tools are off, run the commands inside the prompt yourself.",lbl:"PROMPT",
+    c:{win:null,mac:null},prompt:1},
+   {t:"At 100%, open the backup",hot:1,p:"Go to the folder it created, run this, and say: <em>Read HANDOFF.md and continue.</em>",c:claudeRun,
+    note:"Limit reset? Go back to Grok Bot. Your local backup stays ready for next time."}]}
+];
+function grokPrompt(os,M){
+ const w=os==="win";
+ return `My Grok Bot usage is about to hit its limit. While I still have usage, set up a local backup coding agent on THIS computer.
+
+1. Check my OS, RAM and GPU. Tell me in one line whether ${M} will fit.
+2. Install or update Ollama: ${w?"irm https://ollama.com/install.ps1 | iex":"give me this to run myself and wait for my OK: curl -fsSL https://ollama.com/install.sh | sh"}
+3. Download the model: ollama pull ${M}
+4. Install Claude Code: ${w?"irm https://claude.ai/install.ps1 | iex":"curl -fsSL https://claude.ai/install.sh | bash"}
+5. Set Ollama's context to 64k. ${w?"Run [Environment]::SetEnvironmentVariable('OLLAMA_CONTEXT_LENGTH', '65536', 'User') and ask me to restart Ollama from the tray.":"Tell me to set Context length to 64k in Ollama Settings, then wait for my OK."}
+6. Ask me where to make a project folder, and copy in the files I need to keep working.
+7. Write HANDOFF.md there: the goal, what is done, key files, next steps.
+8. Finish with the folder path and the exact command I run there when I hit 100%:
+   ${claudeRun[os].replaceAll("{M}",M)}`;
+}
+let st={agent:"claude",os:/Win/i.test(navigator.userAgent)?"win":"mac",model:MODELS[2].id,ram:0};
+try{const s=JSON.parse(localStorage.getItem("al-state")||"{}");Object.assign(st,s)}catch(e){}
+const save=()=>{try{localStorage.setItem("al-state",JSON.stringify(st))}catch(e){}};
+const $=s=>document.querySelector(s);
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const cur=()=>MODELS.find(m=>m.id===st.model)||MODELS[2];
+function renderAgents(){
+ $("#agentBtns").innerHTML=AGENTS.map(a=>`<button class="agent" data-k="${a.k}" aria-pressed="${a.k===st.agent}"><b>${a.n}</b><small>${a.by}</small></button>`).join("");
+}
+function cmdBox(lbl,txt){return `<div class="cmd"><div class="top"><span>${lbl}</span><button data-copy>Copy</button></div><pre>${esc(txt)}</pre></div>`}
+function renderSteps(){
+ const a=AGENTS.find(x=>x.k===st.agent),m=cur(),M=m.id,os=st.os;
+ $("#aName").textContent=a.n;$("#aIntro").textContent=a.intro;
+ $("#curModel").textContent=M;$("#curRam").textContent=m.ram+" GB RAM";
+ document.querySelectorAll("#osSeg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.os===os));
+ $("#steps").innerHTML=a.steps.map(s=>{
+  const p=(typeof s.p==="object"?s.p[os]:s.p).replaceAll("{M}",esc(M));
+  let c="";
+  if(s.prompt)c=cmdBox("SETUP PROMPT",grokPrompt(os,M));
+  else if(s.c&&s.c[os])c=cmdBox(s.lbl||OS[os],s.c[os].replaceAll("{M}",M));
+  return `<li class="step${s.hot?" hot":""}"><h3>${s.t}</h3><p>${p}</p>${c}${s.note?`<div class="note">${s.note}</div>`:""}</li>`;
+ }).join("");
+}
+function renderModels(){
+ const rams=[0,8,16,32,64];
+ $("#ramF").innerHTML=rams.map(r=>`<button class="chip" data-ram="${r}" aria-pressed="${r===st.ram}">${r?r+" GB":"All"}</button>`).join("");
+ $("#modelGrid").innerHTML=MODELS.filter(m=>!st.ram||m.ram===st.ram).map(m=>`<div class="model${m.id===st.model?" on":""}">
+  <div class="ram"><span class="pill">${m.ram} GB RAM</span><span class="pill">${m.dl}</span><span class="pill">${m.ctx}</span>${m.best?'<span class="pill best">best pick</span>':""}</div>
+  <h3>${m.n}</h3><p>${m.d}</p><code>${esc(m.id)}</code>
+  <button class="btn${m.id===st.model?"":" ghost"}" data-use="${esc(m.id)}">${m.id===st.model?"✓ In use":"Use this model"}</button></div>`).join("");
+}
+function all(){renderAgents();renderSteps();renderModels();save()}
+document.addEventListener("click",e=>{
+ const t=e.target.closest("button");if(!t)return;
+ if(t.dataset.k){st.agent=t.dataset.k;all()}
+ else if(t.dataset.os){st.os=t.dataset.os;all()}
+ else if(t.dataset.ram!==undefined){st.ram=+t.dataset.ram;renderModels();save()}
+ else if(t.dataset.use){st.model=t.dataset.use;all();toast("Model set. Steps updated ↑")}
+ else if(t.hasAttribute("data-copy")){const txt=t.closest(".cmd").querySelector("pre").textContent;
+  (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast("Copied"),()=>{const r=document.createRange();r.selectNodeContents(t.closest(".cmd").querySelector("pre"));getSelection().removeAllRanges();getSelection().addRange(r);toast("Selected, press Ctrl+C")});}
+});
+let tt;function toast(m){const el=$("#toast");el.textContent=m;el.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>el.classList.remove("show"),1600)}
+/* theme */
+(function(){const r=document.documentElement;try{const t=localStorage.getItem("al-theme");if(t)r.dataset.theme=t}catch(e){}
+ $("#theme").onclick=()=>{const dark=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;r.dataset.theme=dark?"light":"dark";try{localStorage.setItem("al-theme",r.dataset.theme)}catch(e){}}})();
+/* meter */
+(function(){const bar=$("#mbar"),big=$("#mbig"),pct=$("#mpct"),stt=$("#mstate"),box=$("#meter"),lab=$("#mlabel");
+ function run(){box.classList.remove("local");lab.textContent="Weekly usage";bar.style.transition="none";bar.style.width="0";big.textContent="0%";pct.textContent="0%";stt.textContent="Watching your plan limit…";
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{bar.style.transition="";bar.style.width="100%";let v=0;const iv=setInterval(()=>{v=Math.min(100,v+3);big.textContent=v+"%";pct.textContent=v+"%";if(v>=100){clearInterval(iv);stt.textContent="Limit reached. Resets in 4 days 11 hours.";
+   setTimeout(()=>{box.classList.add("local");lab.textContent="Local model";big.textContent="∞";pct.textContent="no meter";stt.textContent="Switched to Ollama on localhost. Keep coding.";setTimeout(run,4200)},1700)}},60)}))}
+ if(matchMedia("(prefers-reduced-motion: reduce)").matches){box.classList.add("local");bar.style.width="100%";big.textContent="∞";pct.textContent="no meter";lab.textContent="Local model";stt.textContent="Switched to Ollama on localhost. Keep coding."}else run();})();
+all();
+</script>
+</body>
+</html>
