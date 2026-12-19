@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZeroDollar AI — Free Models Today</title>
+<meta name="description" content="AI models you can use for $0 right now: where they're free, context, limits, expiry, privacy and setup for Claude Code, Codex and OpenCode. By @27_bishal.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23ffd60a'/><text x='32' y='45' font-size='34' text-anchor='middle' font-family='Arial' font-weight='900' fill='%23111'>$0</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fafaf7; --surface:#ffffff; --raised:#f1f1ec; --ink:#111111; --muted:#5d5d58; --line:#e3e3dc;
+  --yel:#ffd60a; --yel-ink:#111111; --yel-soft:#fff6c2; --green:#15803d; --green-bg:#dcfce7; --red:#b91c1c; --red-bg:#fee2e2; --blue:#1d4ed8; --blue-bg:#dbeafe;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0b0b0a; --surface:#151513; --raised:#1e1e1b; --ink:#f5f5f0; --muted:#a1a19a; --line:#2a2a26;
+    --yel:#ffd60a; --yel-ink:#111111; --yel-soft:#2b2608; --green:#4ade80; --green-bg:#0f2a19; --red:#f87171; --red-bg:#2e1212; --blue:#93c5fd; --blue-bg:#0f1d38;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0b0b0a; --surface:#151513; --raised:#1e1e1b; --ink:#f5f5f0; --muted:#a1a19a; --line:#2a2a26;
+  --yel:#ffd60a; --yel-ink:#111111; --yel-soft:#2b2608; --green:#4ade80; --green-bg:#0f2a19; --red:#f87171; --red-bg:#2e1212; --blue:#93c5fd; --blue-bg:#0f1d38;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;margin:0;letter-spacing:-.025em;line-height:1.05}
+code,.mono{font-family:"Space Mono",ui-monospace,monospace}
+section{padding:56px 0}
+.eyebrow{font:700 12px "Space Mono";text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:10px;display:block}
+h2{font-size:clamp(28px,4.5vw,44px);font-weight:900}
+.sub{color:var(--muted);max-width:640px;margin:10px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;border-radius:10px;border:2px solid var(--ink);background:var(--surface);color:var(--ink);font:700 14px Inter;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn.yel{background:var(--yel);border-color:var(--yel);color:var(--yel-ink)}
+.btn.ink{background:var(--ink);color:var(--bg)}
+.btn.sq{width:40px;height:40px;padding:0;border-width:1px;border-color:var(--line)}
+@media (max-width:480px){.hide-xs{display:none}}
+
+header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar{height:60px;display:flex;align-items:center;gap:20px}
+.logo{display:flex;align-items:center;gap:8px;font:900 18px Archivo;text-decoration:none}
+.logo b{background:var(--yel);color:var(--yel-ink);padding:2px 8px;border-radius:6px;font-size:15px}
+.nav{display:flex;gap:18px;font-size:14px;color:var(--muted)}
+.nav a{text-decoration:none}.nav a:hover{color:var(--ink)}
+.bar .right{margin-left:auto;display:flex;gap:8px;align-items:center}
+@media (max-width:760px){.nav{display:none}}
+
+/* hero */
+.hero{padding:56px 0 24px}
+.date{display:inline-flex;gap:8px;align-items:center;font:700 12px "Space Mono";border:1.5px solid var(--ink);border-radius:999px;padding:5px 12px;margin-bottom:18px}
+.date i{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px color-mix(in srgb,#22c55e 25%,transparent)}
+.hero h1{font-size:clamp(44px,8.5vw,96px);font-weight:900;letter-spacing:-.045em;line-height:.95}
+.hero h1 mark{background:var(--yel);color:var(--yel-ink);padding:0 .1em;border-radius:.08em}
+.hero p{font-size:19px;color:var(--muted);max-width:620px;margin:20px 0 26px}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:36px;border:2px solid var(--ink);border-radius:16px;overflow:hidden;background:var(--surface)}
+.stats div{padding:18px 20px;border-right:2px solid var(--ink)}
+.stats div:last-child{border:0}
+.stats strong{display:block;font:900 36px Archivo;letter-spacing:-.03em}
+.stats span{color:var(--muted);font-size:14px}
+@media (max-width:640px){.stats{grid-template-columns:1fr}.stats div{border-right:0;border-bottom:2px solid var(--ink)}}
+.warn{margin-top:14px;font-size:14px;color:var(--muted)}
+
+/* limits box */
+.limits{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+.lbox{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px}
+.lbox h3{font-size:18px;margin-bottom:10px}
+.meter{display:grid;gap:10px}
+.meter div{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:10px;background:var(--raised);font-weight:600}
+.meter b{font:700 18px "Space Mono"}
+.meter .up{background:var(--yel-soft)}
+.lbox p{color:var(--muted);font-size:14px;margin:12px 0 0}
+@media (max-width:720px){.limits{grid-template-columns:1fr}}
+
+/* filters */
+.tools{position:sticky;top:60px;z-index:20;background:var(--bg);padding:12px 0;border-bottom:1px solid var(--line);margin:22px 0 18px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;align-items:center}
+.tools::-webkit-scrollbar{display:none}
+.tools span{font:700 12px "Space Mono";color:var(--muted);flex:none;margin-right:4px}
+.chip{flex:none;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 13px;font:600 13px Inter;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+/* cards */
+.list{display:grid;gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.card .head{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;padding:18px 20px;cursor:pointer;width:100%;background:none;border:0;color:inherit;text-align:left;font:inherit}
+.rank{font:900 28px Archivo;color:var(--muted);width:40px}
+.card h3{font-size:21px;font-weight:900}
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.bdg{font:700 11px "Space Mono";padding:3px 8px;border-radius:6px;background:var(--raised)}
+.bdg.free{background:var(--green-bg);color:var(--green)}
+.bdg.time{background:var(--red-bg);color:var(--red)}
+.bdg.tool{background:var(--blue-bg);color:var(--blue)}
+.ctx{text-align:right}
+.ctx strong{display:block;font:700 18px "Space Mono"}
+.ctx span{font-size:12px;color:var(--muted)}
+.card .arrow{display:inline-block;transition:transform .2s;margin-left:6px}
+.card.open .arrow{transform:rotate(180deg)}
+.body{display:none;padding:0 20px 20px;border-top:1px dashed var(--line)}
+.card.open .body{display:block}
+.body .pitch{font-size:16px;margin:16px 0;font-weight:500}
+.facts{display:grid;grid-template-columns:140px 1fr;gap:10px 18px;margin:0;font-size:14px}
+.facts dt{font:700 12px "Space Mono";color:var(--muted);text-transform:uppercase;padding-top:2px}
+.facts dd{margin:0}
+.how{margin-top:16px;background:var(--raised);border-radius:12px;padding:14px 16px}
+.how ol{margin:6px 0 0;padding-left:20px;font-size:14px}
+.copy{display:flex;margin-top:12px;border:1.5px solid var(--ink);border-radius:10px;overflow:hidden;background:var(--surface)}
+.copy code{flex:1;min-width:0;padding:10px 12px;font-size:13px;overflow-x:auto;white-space:nowrap}
+.copy button{border:0;background:var(--yel);color:var(--yel-ink);font:700 13px Inter;padding:0 16px;cursor:pointer}
+.links{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.links .btn{padding:8px 12px;font-size:13px;border-width:1.5px}
+@media (max-width:600px){.card .head{grid-template-columns:1fr auto}.rank{display:none}.facts{grid-template-columns:1fr;gap:2px}.facts dd{margin-bottom:10px}}
+
+/* also free */
+.also{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:24px}
+.also article{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.also h3{font-size:18px}
+.also p{margin:0;color:var(--muted);font-size:14px;flex:1}
+.also a{font-weight:700;font-size:14px;text-decoration:none}
+.also a:hover{text-decoration:underline}
+
+details{border-top:1px solid var(--line)}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:18px 0;font:700 17px Archivo;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:700 20px "Space Mono"}
+details[open] summary::after{content:"−"}
+details p{margin:0 0 18px;color:var(--muted);max-width:760px}
+
+.band{margin:10px 0 60px;border-radius:22px;padding:34px 28px;background:var(--yel);color:var(--yel-ink);display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center}
+.band h2{font-size:clamp(26px,4vw,38px)}
+.band p{margin:8px 0 0;opacity:.8}
+.band .btn{background:#111;color:var(--yel);border-color:#111}
+@media (max-width:700px){.band{grid-template-columns:1fr}}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+footer a{color:var(--ink);font-weight:700;text-decoration:none}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,16px);opacity:0;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:700;font-size:14px;transition:.2s;pointer-events:none;z-index:50}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top"><b>$0</b>ZeroDollar AI</a>
+    <nav class="nav"><a href="#models">Models</a><a href="#limits">Limits</a><a href="#also">Also free</a><a href="#faq">FAQ</a></nav>
+    <div class="right">
+      <a class="btn ink" href="https://x.com/intent/follow?screen_name=27_bishal" target="_blank" rel="noopener">Follow <span class="hide-xs">@27_bishal</span> ↗</a>
+      <button class="btn sq" id="theme" aria-label="Toggle dark mode">☾</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+  <section class="hero">
+    <span class="date"><i></i>Checked 7 Dec 2026</span>
+    <h1>Strong AI models.<br>Price: <mark>$0.00</mark></h1>
+    <p>Seven models official pages still list as free — plus extras. For each: where it's free, context size, limits, when it ends, privacy, and if it works in Claude Code, Codex or OpenCode.</p>
+    <div class="cta">
+      <a class="btn yel" href="#models">See the 7 models ↓</a>
+      <a class="btn" href="#limits">OpenRouter free limits</a>
+    </div>
+    <div class="stats">
+      <div><strong>7</strong><span>featured free models</span></div>
+      <div><strong>4M</strong><span>biggest context (SubQ Savant 1.4)</span></div>
+      <div><strong id="days">—</strong><span>left on Perplexity's $0 promo</span></div>
+    </div>
+    <p class="warn">⚠ Stealth models and promos can vanish without notice. Open the official page before you depend on one.</p>
+  </section>
+
+  <section id="limits" style="padding-top:20px">
+    <span class="eyebrow">Know the caps</span>
+    <h2>OpenRouter <code>:free</code> limits</h2>
+    <p class="sub">Any model ID ending in <code>:free</code> costs $0 per token, but has a shared platform cap.</p>
+    <div class="limits">
+      <div class="lbox">
+        <h3>Default</h3>
+        <div class="meter"><div>Per minute<b>20</b></div><div>Per day<b>50</b></div></div>
+      </div>
+      <div class="lbox">
+        <h3>After buying 10 credits (one-time)</h3>
+        <div class="meter"><div>Per minute<b>20</b></div><div class="up">Per day<b>1,000</b></div></div>
+        <p>Tinsel Alpha is a $0 stealth model, not a <code>:free</code> variant — OpenRouter didn't publish a separate cap for it. <a href="https://openrouter.ai/docs/api-reference/limits" target="_blank" rel="noopener">Official limits ↗</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="models" style="padding-top:20px">
+    <span class="eyebrow">The seven</span>
+    <h2>Free right now</h2>
+    <p class="sub">Ranked by how handy they are as a daily driver — not by benchmark scores. Tap a card for setup.</p>
+    <div class="tools" role="toolbar" aria-label="Filter by tool">
+      <span>WORKS IN:</span>
+      <button class="chip" data-f="all" aria-pressed="true">All</button>
+      <button class="chip" data-f="claude" aria-pressed="false">Claude Code</button>
+      <button class="chip" data-f="codex" aria-pressed="false">Codex</button>
+      <button class="chip" data-f="opencode" aria-pressed="false">OpenCode</button>
+      <button class="chip" data-f="ends" aria-pressed="false">Has end date</button>
+    </div>
+    <div class="list" id="list"></div>
+  </section>
+
+  <section id="also">
+    <span class="eyebrow">Bonus</span>
+    <h2>Also free</h2>
+    <p class="sub">Still $0 on 7 Dec 2026. Limits and data rules differ — check the official page.</p>
+    <div class="also">
+      <article><h3>OpenCode (limited time)</h3><p>Hy4 Flash Free and DeepSeek V4.1 Flash Free (zero-retention, not used for training). Also Nemotron 3.5 Lightning, Nemotron 3.5 Super VL, MiMo-V2.6-Flash, Jev 1.13, Big Pickle, Tidepool Alpha, Seaglass Alpha and Iceman. Some stealth ones may use your data to improve the model. Needs the OpenCode client.</p><a href="https://opencode.ai/docs/console/models/" target="_blank" rel="noopener">OpenCode models ↗</a></article>
+      <article><h3>Vercel AI Gateway</h3><p>Glyph Cluster and Beam Contributor still listed as free. Every account also gets $5/month of included AI Gateway credits.</p><a href="https://vercel.com/ai-gateway/models" target="_blank" rel="noopener">AI Gateway models ↗</a></article>
+      <article><h3>More OpenRouter :free</h3><p>Nemotron 3 Ultra, Nemotron 3.5 Lightning, Nemotron 3.5 Super VL, Gemma 4 31B, Gemma 4 26B A4B, LiquidAI LFM3-1.7B, Lyria 3 previews and the openrouter/free router. Same 20/min, 50/day caps.</p><a href="https://openrouter.ai/models?max_price=0" target="_blank" rel="noopener">All $0 models ↗</a></article>
+      <article><h3>Groq free tier</h3><p>No-card free plan, including Qwen 3.8 27B, with per-model rate limits.</p><a href="https://console.groq.com/docs/rate-limits" target="_blank" rel="noopener">Groq rate limits ↗</a></article>
+      <article><h3>Google AI Studio</h3><p>Gemini 3.8 Flash is on the Gemini API free tier, with a 1,048,576-token input limit.</p><a href="https://ai.google.dev/gemini-api/docs/rate-limits" target="_blank" rel="noopener">Gemini rate limits ↗</a></article>
+    </div>
+  </section>
+
+  <section id="faq">
+    <span class="eyebrow">FAQ</span>
+    <h2>Quick answers</h2>
+    <div style="margin-top:18px">
+      <details><summary>How do I use these in Claude Code or Codex?</summary><p>Most work through an OpenAI-compatible API. Create a key at the provider (e.g. OpenRouter), set the base URL it gives you, and use the exact model ID from the card. OpenCode's free models only work inside the OpenCode app.</p></details>
+      <details><summary>Is "free" really unlimited?</summary><p>No. Free models have request caps per minute or per day, and promos have end dates. Stealth models can be removed any day.</p></details>
+      <details><summary>What about my data?</summary><p>It differs per model. Some providers don't train on your prompts, others may keep them or use them to improve the model. Each card has a privacy note — avoid sending private or secret data to stealth models.</p></details>
+      <details><summary>Is this site official?</summary><p>No. ZeroDollar AI is an independent list by @27_bishal, not affiliated with any provider. Always trust the official page over this list.</p></details>
+    </div>
+  </section>
+
+  <div class="band">
+    <div><h2>Catch the next $0 model first.</h2><p>Free models drop and disappear fast. I post them the day they land.</p></div>
+    <a class="btn" href="https://x.com/intent/follow?screen_name=27_bishal" target="_blank" rel="noopener">Follow @27_bishal ↗</a>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>ZeroDollar AI · independent list · prices and limits as listed on official pages, 7 Dec 2026.</span>
+    <span>Made by <a href="https://x.com/27_bishal" target="_blank" rel="noopener">@27_bishal</a></span>
+  </div>
+</footer>
+<div class="toast" id="toast">Copied!</div>
+
+<script>
+const OR="https://openrouter.ai/api/v1";
+const M=[
+ {n:"SubQ Savant 1.4",b:[["free","FREE"],["time","LIMITED TIME"]],ctx:"4.19M",tools:["opencode"],
+  pitch:"The biggest context on this list. Its normal API price is $0.10 in / $0.50 out per 1M tokens — but on OpenCode it's free.",
+  where:"OpenCode, free for a limited time.",lim:"Own daily request limit (number not published). No end date, marked limited time.",
+  works:"OpenCode only. Free chat models need the OpenCode client — not a raw API key in Claude Code or Codex.",
+  priv:"Not used for training. Requests are kept and may be reviewed for misuse.",
+  how:["Install OpenCode and sign in.","Run /models and pick SubQ Savant 1.4 Free."],id:"subq-savant-1.4-free",
+  links:[["OpenCode models","https://opencode.ai/docs/console/models/"]]},
+ {n:"Recursive Flint 1.1",b:[["free",":FREE"]],ctx:"262K",tools:["claude","codex"],
+  pitch:"Open-weight mixture-of-experts built for coding agents: ~2.5B active out of 39.8B total parameters.",
+  where:"OpenRouter (recursive/flint-v1.1:free). Also free on Vercel AI Gateway.",lim:"OpenRouter :free caps — 20/min, 50/day (1,000/day after 10 credits). No end date. Max output 235,929 tokens.",
+  works:"Claude Code and Codex with an OpenRouter key. OpenCode has a separate limited-time Flint 40B Free.",
+  priv:"No model-specific retention note on OpenRouter. OpenCode says Flint 40B Free may be used to improve the model.",
+  how:["Create an OpenRouter API key.","Base URL: "+OR,"Model: recursive/flint-v1.1:free"],id:"recursive/flint-v1.1:free",
+  links:[["OpenRouter page","https://openrouter.ai/recursive/flint-v1.1:free"]]},
+ {n:"Tinsel Alpha",b:[["free","$0 STEALTH"]],ctx:"1.05M",tools:["claude","codex","opencode"],
+  pitch:"$0 input and output, 1M-token context, built for heavy coding and tool calls.",
+  where:"OpenRouter and Vercel AI Gateway as stealth/tinsel-alpha. OpenCode as tinsel-alpha-free (some regions).",lim:"Free during the stealth period. No end date announced — can be removed without notice.",
+  works:"Claude Code, Codex and Cursor via Vercel AI Gateway or an OpenRouter key. OpenCode in supported regions.",
+  priv:"OpenRouter: may be retained, not used for training. Vercel: may be retained. OpenCode: not trained on, kept 30 days.",
+  how:["OpenRouter: base URL "+OR+", model stealth/tinsel-alpha","Or run: npx vercel ai-gateway setup → pick stealth/tinsel-alpha","OpenCode: /models → Tinsel Alpha Free"],id:"stealth/tinsel-alpha",
+  links:[["OpenRouter page","https://openrouter.ai/stealth/tinsel-alpha"],["Vercel changelog","https://vercel.com/changelog/tinsel-alpha-is-now-available-in-stealth-for-free-on-ai-gateway"]]},
+ {n:"ScaleDown Toolcall",b:[["free",":FREE"],["tool","TOOLS ONLY"]],ctx:"1M",tools:["claude","codex"],
+  pitch:"Only returns tool calls, never normal text. Use it as a $0 function-calling layer so your paid model isn't wasted on tool calls.",
+  where:"OpenRouter (scaledown/toolcall:free). Also free on Vercel AI Gateway.",lim:"OpenRouter :free caps — 20/min, 50/day (1,000/day after 10 credits). No end date.",
+  works:"Claude Code and Codex with an OpenRouter key — as a tools-only model.",
+  priv:"No model-specific retention note on OpenRouter.",
+  how:["Create an OpenRouter API key.","Base URL: "+OR,"Model: scaledown/toolcall:free — and pass tools. It won't write normal text."],id:"scaledown/toolcall:free",
+  links:[["OpenRouter page","https://openrouter.ai/scaledown/toolcall:free"]]},
+ {n:"Perplexity Orchestrator promo",b:[["free","$0 PROMO"],["time","ENDS 15 DEC"]],ctx:"1M",tools:["claude","codex"],ends:true,
+  pitch:"Two models at $0.00 per million input, output and cache-read tokens until 15 Dec 2026: GLM 5.3 Flash and DeepSeek V4.1 Flash.",
+  where:"Perplexity Orchestrator API.",lim:"Promo token limits apply. After 15 Dec, GLM 5.3 Flash becomes $0.15 in / $0.50 out / $0.03 cache-read per 1M.",
+  works:"Any OpenAI- or Anthropic-compatible client, including Claude Code and Codex, pointed at the Orchestrator base URL.",
+  priv:"Uses the same Perplexity API credit balance. No separate training note on the promo.",
+  how:["Create an API key in the Perplexity API console.","Base URL: https://api.perplexity.ai/orchestrator/v1","Model: perplexity/glm-5.3-flash (1M ctx) or perplexity/deepseek-v4.1-flash (262K ctx)"],id:"perplexity/glm-5.3-flash",
+  links:[["Orchestrator models","https://docs.perplexity.ai/docs/orchestrator/models"]]},
+ {n:"Particle-1",b:[["free",":FREE"]],ctx:"1.05M",tools:["claude","codex"],
+  pitch:"Token-efficient agentic coding model, post-trained on DeepSeek V4.1 Flash, with tool calling.",
+  where:"OpenRouter (particle-ai/particle-1:free).",lim:"OpenRouter :free caps — 20/min, 50/day (1,000/day after 10 credits). This endpoint has been taken down and restored before.",
+  works:"Claude Code and Codex with an OpenRouter key.",
+  priv:"No model-specific retention note on OpenRouter.",
+  how:["Create an OpenRouter API key.","Base URL: "+OR,"Model: particle-ai/particle-1:free"],id:"particle-ai/particle-1:free",
+  links:[["OpenRouter page","https://openrouter.ai/particle-ai/particle-1:free"]]},
+ {n:"NVIDIA Build / NIM",b:[["free","FREE DEV"]],ctx:"varies",tools:["claude","codex"],
+  pitch:"Free serverless inference for development. The catalog included Step 5 Preview, GLM 5.3 Flash, MiniMax M3.1 Flash and Nemotron 3 Ultra.",
+  where:"build.nvidia.com with a free developer account.",lim:"No published end date. Rate limits can change.",
+  works:"OpenAI-compatible clients, including Claude Code and Codex, pointed at the NIM base URL.",
+  priv:"NVIDIA developer terms apply.",
+  how:["Create a developer account and API key at build.nvidia.com.","Base URL: https://integrate.api.nvidia.com/v1","Pick a model marked Free Endpoint."],id:"https://integrate.api.nvidia.com/v1",
+  links:[["NVIDIA Build catalog","https://build.nvidia.com"]]},
+];
+const $=s=>document.querySelector(s);
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+$("#list").innerHTML=M.map((m,i)=>`
+<article class="card${i===0?" open":""}" data-tools="${m.tools.join(" ")}${m.ends?" ends":""}">
+  <button class="head" aria-expanded="${i===0}">
+    <span class="rank">${String(i+1).padStart(2,"0")}</span>
+    <span><h3>${esc(m.n)}</h3><span class="badges">${m.b.map(([c,t])=>`<span class="bdg ${c}">${t}</span>`).join("")}</span></span>
+    <span class="ctx"><strong>${m.ctx}</strong><span>context <span class="arrow">▾</span></span></span>
+  </button>
+  <div class="body">
+    <p class="pitch">${esc(m.pitch)}</p>
+    <dl class="facts"><dt>Where</dt><dd>${esc(m.where)}</dd><dt>Limits</dt><dd>${esc(m.lim)}</dd><dt>Works in</dt><dd>${esc(m.works)}</dd><dt>Privacy</dt><dd>${esc(m.priv)}</dd></dl>
+    <div class="how"><strong>Setup</strong><ol>${m.how.map(h=>`<li>${esc(h)}</li>`).join("")}</ol>
+      <div class="copy"><code>${esc(m.id)}</code><button data-copy="${esc(m.id)}">Copy</button></div></div>
+    <div class="links">${m.links.map(([t,u])=>`<a class="btn" href="${u}" target="_blank" rel="noopener">${t} ↗</a>`).join("")}</div>
+  </div>
+</article>`).join("");
+
+$("#list").addEventListener("click",e=>{const h=e.target.closest(".head");if(!h)return;const c=h.parentElement;c.classList.toggle("open");h.setAttribute("aria-expanded",c.classList.contains("open"))});
+document.querySelector(".tools").addEventListener("click",e=>{
+  const b=e.target.closest(".chip");if(!b)return;const f=b.dataset.f;
+  document.querySelectorAll(".tools .chip").forEach(x=>x.setAttribute("aria-pressed",x===b));
+  document.querySelectorAll("#list .card").forEach(c=>{const t=c.dataset.tools.split(" ");c.style.display=(f==="all"||t.includes(f))?"":"none"});
+});
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-copy]");if(!b)return;try{await navigator.clipboard.writeText(b.dataset.copy)}catch(err){}const t=$("#toast");t.classList.add("show");setTimeout(()=>t.classList.remove("show"),1300)});
+
+// promo countdown (ends end of 15 Dec 2026 UTC)
+const left=Math.ceil((Date.UTC(2026,11,16)-Date.now())/864e5);
+$("#days").textContent=left>0?left+(left===1?" day":" days"):"ended";
+
+const root=document.documentElement;
+try{const t=localStorage.getItem("zd-theme");if(t)root.dataset.theme=t}catch(e){}
+$("#theme").addEventListener("click",()=>{const d=root.dataset.theme?root.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;root.dataset.theme=d?"light":"dark";try{localStorage.setItem("zd-theme",root.dataset.theme)}catch(e){}});
+</script>
+</body>
+</html>

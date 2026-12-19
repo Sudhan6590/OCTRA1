@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LocalNSFW — Uncensored AI On Your PC</title>
+<meta name="description" content="18+ guide: pick your GPU memory and get the right uncensored local text model, quant and one command for LM Studio or Ollama. Offline, free, no account. By @27_bishal.">
+<meta name="rating" content="adult">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%23ff3d7f'/><text x='32' y='42' font-size='24' text-anchor='middle' font-family='Arial' font-weight='900' fill='white'>18+</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Fira+Code:wght@400;500;600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f2e9; --surface:#fffdf7; --raised:#f0ecdf; --ink:#14140f; --muted:#5f5d52; --line:#e2dccb;
+  --hot:#14140f; --hot-bg:#e2f3cf; --hot-ink:#ffffff; --hl:#b5e48c; --ok:#15803d; --ok-bg:#dcfce7; --mid:#b45309; --mid-bg:#fef3c7; --bad:#b91c1c; --bad-bg:#fee2e2;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f0f0c; --surface:#181814; --raised:#22221c; --ink:#f3f1e8; --muted:#a3a092; --line:#2d2c24;
+    --hot:#b5e48c; --hot-bg:#1f2b14; --hot-ink:#14140f; --hl:#4d7c2a; --ok:#4ade80; --ok-bg:#0f2a19; --mid:#fbbf24; --mid-bg:#2d220a; --bad:#f87171; --bad-bg:#2e1212;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f0f0c; --surface:#181814; --raised:#22221c; --ink:#f3f1e8; --muted:#a3a092; --line:#2d2c24;
+  --hot:#b5e48c; --hot-bg:#1f2b14; --hot-ink:#14140f; --hl:#4d7c2a; --ok:#4ade80; --ok-bg:#0f2a19; --mid:#fbbf24; --mid-bg:#2d220a; --bad:#f87171; --bad-bg:#2e1212;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "DM Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body.locked{overflow:hidden}
+a{color:inherit}
+.wrap{max-width:1060px;margin:0 auto;padding:0 16px}
+h1,h2,h3{font-family:"Bricolage Grotesque","DM Sans",sans-serif;margin:0;letter-spacing:-.02em;line-height:1.1}
+code,.mono{font-family:"Fira Code",ui-monospace,monospace}
+section{padding:60px 0}
+.tag{display:inline-block;font:600 12px "Fira Code";color:var(--hot);background:var(--hot-bg);padding:4px 10px;border-radius:999px;margin-bottom:14px}
+h2{font-size:clamp(26px,4vw,40px)}
+.sub{color:var(--muted);margin:12px 0 0;max-width:640px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:700 14px "DM Sans";text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:var(--muted)}
+.btn.hot{background:var(--hot);border-color:var(--hot);color:var(--hot-ink)}
+.btn.ink{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.btn.sq{width:40px;height:40px;padding:0}
+@media (max-width:480px){.hide-xs{display:none}}
+
+/* age gate */
+.gate{position:fixed;inset:0;z-index:100;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(16px);display:grid;place-items:center;padding:16px}
+.gate[hidden]{display:none}
+.gate .box{max-width:440px;width:100%;background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:30px;text-align:center}
+.gate .big{font:800 52px "Bricolage Grotesque";color:var(--hot)}
+.gate h2{font-size:24px;margin:8px 0 10px}
+.gate p{color:var(--muted);margin:0 0 22px;font-size:15px}
+.gate .row{display:grid;gap:10px}
+.gate small{display:block;margin-top:14px;color:var(--muted);font-size:12px}
+
+header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar{height:60px;display:flex;align-items:center;gap:20px}
+.logo{font:800 17px "Bricolage Grotesque";text-decoration:none;display:flex;gap:8px;align-items:center}
+.logo b{background:#14140f;color:#b5e48c;border-radius:10px;padding:6px 9px;font:700 13px "Fira Code"}
+.nav{display:flex;gap:18px;font-size:14px;color:var(--muted)}
+.nav a{text-decoration:none}.nav a:hover{color:var(--ink)}
+.bar .right{margin-left:auto;display:flex;gap:8px;align-items:center}
+.chip{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 16px 5px 5px;text-decoration:none;font-weight:800}
+.chip i{font-style:normal;width:32px;height:32px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:800 14px "Bricolage Grotesque"}
+@media (max-width:780px){.nav{display:none}}
+
+/* hero */
+.hero{padding:56px 0 30px}
+.hero h1{font-size:clamp(42px,8vw,84px);max-width:900px;letter-spacing:-.045em;line-height:.98}
+.hero h1 .hl{background:linear-gradient(transparent 52%,var(--hl) 52%,var(--hl) 92%,transparent 92%);padding:0 .06em}
+.hero p{color:var(--muted);font-size:19px;max-width:620px;margin:24px 0 22px}
+.hero .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.checks{display:flex;gap:10px 22px;flex-wrap:wrap;font-size:16px;font-weight:500}
+.checks span::before{content:"✓";color:#5a9e2f;font-weight:800;margin-right:8px}
+body{background-image:radial-gradient(var(--line) 1px,transparent 1px);background-size:22px 22px}
+
+
+/* illustration strip */
+.strip{margin-top:34px;overflow:hidden;border:1px solid var(--line);background:var(--surface);border-radius:24px;padding:10px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.track{display:flex;gap:10px;width:max-content;animation:slide 38s linear infinite}
+.strip:hover .track{animation-play-state:paused}
+.ill{flex:none;width:168px;height:168px;border-radius:16px;display:block}
+@keyframes slide{to{transform:translateX(calc(-50% - 5px))}}
+@media (prefers-reduced-motion:reduce){.track{animation:none}}
+.strip-note{font-size:14px;color:var(--muted);margin-top:10px}
+
+/* picker */
+.picker{display:grid;grid-template-columns:1fr 1.15fr;gap:18px;margin-top:26px}
+.pane{min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:24px;box-shadow:0 0 0 6px color-mix(in srgb,var(--hl) 25%,transparent)}
+.pane h3{font-size:15px;margin:0 0 12px;display:flex;gap:10px;align-items:center}
+.pane h3 i{font-style:normal;background:var(--hot);color:var(--hot-ink);width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:22px}
+.opt{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:16px;padding:14px 16px;font:800 22px "Bricolage Grotesque";letter-spacing:-.02em;cursor:pointer;text-align:left}
+.opt small{display:block;font:400 13px "DM Sans";color:var(--muted);letter-spacing:0}
+.opt[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.opt[aria-pressed="true"] small{color:inherit;opacity:.75}
+.result .model{font:800 26px "Bricolage Grotesque";margin:6px 0}
+.result .meta{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}
+.result .meta span{font:500 12px "Fira Code";background:var(--raised);border-radius:8px;padding:4px 9px}
+.result p{color:var(--muted);margin:0 0 16px;font-size:15px}
+.cmd{display:flex;align-items:stretch;background:#120c10;border:1px solid #2e222b;border-radius:12px;overflow:hidden;margin-bottom:10px}
+.cmd code{flex:1;min-width:0;color:#f7eef3;padding:12px 14px;font-size:13px;overflow-x:auto;white-space:nowrap}
+.cmd button{border:0;background:#ff4d8d;color:#1a0710;font:700 12px "DM Sans";padding:0 14px;cursor:pointer}
+.lbl{font:600 12px "Fira Code";color:var(--muted);margin:14px 0 6px}
+@media (max-width:820px){.picker{grid-template-columns:1fr}}
+
+/* install */
+.apps{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px}
+.app{min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px}
+.app h3{font-size:20px}
+.app .hint{color:var(--hot);font:600 13px "Fira Code";margin:4px 0 14px}
+.app ol{margin:0;padding-left:20px;display:grid;gap:10px}
+.app li{color:var(--muted)}
+.app li b{color:var(--ink)}
+@media (max-width:760px){.apps{grid-template-columns:1fr}}
+
+/* models */
+.models{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-top:26px}
+.mc{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.mc .vr{font:700 12px "Fira Code";color:var(--hot)}
+.mc h3{font-size:17px}
+.mc p{margin:0;color:var(--muted);font-size:14px;flex:1}
+.mc .meta{font:500 12px "Fira Code";color:var(--muted)}
+.mc .act{display:flex;gap:8px;margin-top:6px}
+.mc .act .btn{padding:8px 12px;font-size:13px;flex:1}
+
+/* quant */
+.quant{display:grid;grid-template-columns:1.2fr 1fr;gap:18px;margin-top:26px}
+.ladder{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:10px 22px}
+.ladder div{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.ladder div:last-child{border:0}
+.ladder b{font-family:"Fira Code"}
+.ladder .best{color:var(--hot);font-weight:700}
+.calc label{display:block;font-weight:700;margin-bottom:8px}
+.calc .in{display:flex;gap:8px;margin-bottom:12px}
+.calc input,.calc select{flex:1;background:var(--raised);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:11px;font:600 15px "Fira Code";min-width:0}
+.fit{border-radius:12px;padding:12px 14px;font-weight:700;font-size:15px}
+.fit.ok{background:var(--ok-bg);color:var(--ok)}.fit.mid{background:var(--mid-bg);color:var(--mid)}.fit.bad{background:var(--bad-bg);color:var(--bad)}
+.calc small{display:block;color:var(--muted);margin-top:10px;font-size:13px}
+@media (max-width:760px){.quant{grid-template-columns:1fr}}
+
+details{border-top:1px solid var(--line)}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:18px 0;font-weight:700;font-size:17px;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--hot);font:700 20px "Fira Code"}
+details[open] summary::after{content:"−"}
+details p{margin:0 0 18px;color:var(--muted);max-width:780px}
+
+.band{margin:10px 0 60px;border-radius:24px;padding:36px 28px;background:var(--hot);color:var(--hot-ink);display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center}
+.band h2{font-size:clamp(24px,3.6vw,34px)}
+.band p{margin:8px 0 0;opacity:.85}
+.band .btn{background:var(--hot-ink);border-color:var(--hot-ink);color:var(--hot)}
+@media (max-width:700px){.band{grid-template-columns:1fr}}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+footer a{color:var(--ink);font-weight:700;text-decoration:none}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,16px);opacity:0;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:700;font-size:14px;transition:.2s;pointer-events:none;z-index:120}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body class="locked">
+
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-t">
+  <div class="box">
+    <div class="big">18+</div>
+    <h2 id="gate-t">Adults only</h2>
+    <p>This site explains how to run uncensored AI text models on your own computer. Enter only if you are 18 or older and this is legal where you live.</p>
+    <div class="row">
+      <button class="btn hot" id="enter">I'm 18 or older — enter</button>
+      <a class="btn" href="https://www.google.com">Leave</a>
+    </div>
+    <small>Guide by @27_bishal · not affiliated with any model or app listed.</small>
+  </div>
+</div>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top"><b>&gt;_</b>localnsfw</a>
+    <nav class="nav"><a href="#picker">Picker</a><a href="#install">Install</a><a href="#models">Models</a><a href="#quants">Quants</a><a href="#faq">FAQ</a></nav>
+    <div class="right">
+      <a class="chip" href="https://x.com/27_bishal" target="_blank" rel="noopener"><i>B</i>@27_bishal</a>
+      <button class="btn sq" id="theme" aria-label="Toggle dark mode">☾</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+  <section class="hero">
+    <h1>run uncensored <span class="hl">NSFW</span> AI right on your own PC</h1>
+    <p>Pick your GPU memory and your app. We hand you the model that fits, the right quant, and one command to paste. Zero research, zero accounts.</p>
+    <div class="checks"><span>LM Studio or Ollama</span><span>Verified on Hugging Face</span><span>100% offline</span></div>
+    <div class="cta">
+      <a class="btn ink" href="#picker">Find my model →</a>
+      <a class="btn" href="#models">See all 4 models</a>
+    </div>
+
+    <div class="strip"><div class="track">
+      <svg class="ill" viewBox="0 0 168 168" role="img" aria-label="Graphics card"><rect width="168" height="168" fill="#b5e48c"/><rect x="22" y="52" width="124" height="62" rx="10" fill="#14140f"/><circle cx="58" cy="83" r="20" fill="#2d2c24"/><circle cx="58" cy="83" r="6" fill="#b5e48c"/><path d="M58 63v40M38 83h40M44 69l28 28M72 69L44 97" stroke="#b5e48c" stroke-width="3" opacity=".5"/><circle cx="110" cy="83" r="20" fill="#2d2c24"/><circle cx="110" cy="83" r="6" fill="#b5e48c"/><path d="M110 63v40M90 83h40M96 69l28 28M124 69L96 97" stroke="#b5e48c" stroke-width="3" opacity=".5"/><rect x="34" y="114" width="70" height="8" fill="#e8b04b"/><text x="84" y="142" text-anchor="middle" font-family="Fira Code,monospace" font-weight="700" font-size="14" fill="#14140f">24 GB VRAM</text></svg>
+      <svg class="ill" viewBox="0 0 168 168" role="img" aria-label="Terminal running a model"><rect width="168" height="168" fill="#14140f"/><circle cx="20" cy="20" r="5" fill="#f87171"/><circle cx="36" cy="20" r="5" fill="#fbbf24"/><circle cx="52" cy="20" r="5" fill="#4ade80"/><g font-family="Fira Code,monospace" font-size="11"><text x="14" y="52" fill="#b5e48c">$ ollama run</text><text x="14" y="68" fill="#a3a092">pulling 16.6 GB</text><rect x="14" y="76" width="140" height="8" rx="4" fill="#2d2c24"/><rect x="14" y="76" width="104" height="8" rx="4" fill="#b5e48c"/><text x="14" y="104" fill="#a3a092">success</text><text x="14" y="124" fill="#f3f1e8">&gt;&gt;&gt; hi</text><rect x="60" y="114" width="7" height="13" fill="#b5e48c"><animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/></rect></g></svg>
+      <svg class="ill" viewBox="0 0 168 168" role="img" aria-label="Private chat"><rect width="168" height="168" fill="#cdbff0"/><rect x="18" y="26" width="98" height="34" rx="16" fill="#fffdf7"/><rect x="30" y="38" width="60" height="5" rx="2.5" fill="#14140f"/><rect x="30" y="47" width="40" height="5" rx="2.5" fill="#14140f" opacity=".4"/><rect x="52" y="72" width="98" height="46" rx="16" fill="#14140f"/><rect x="64" y="84" width="72" height="5" rx="2.5" fill="#b5e48c"/><rect x="64" y="93" width="56" height="5" rx="2.5" fill="#f3f1e8" opacity=".6"/><rect x="64" y="102" width="64" height="5" rx="2.5" fill="#f3f1e8" opacity=".6"/><rect x="18" y="130" width="54" height="22" rx="11" fill="#fffdf7"/><circle cx="34" cy="141" r="3" fill="#14140f"/><circle cx="45" cy="141" r="3" fill="#14140f" opacity=".6"/><circle cx="56" cy="141" r="3" fill="#14140f" opacity=".3"/></svg>
+      <svg class="ill" viewBox="0 0 168 168" role="img" aria-label="Works offline"><rect width="168" height="168" fill="#f4b183"/><path d="M40 78a62 62 0 0 1 88 0M54 94a40 40 0 0 1 60 0M68 110a18 18 0 0 1 32 0" stroke="#14140f" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="84" cy="124" r="7" fill="#14140f"/><path d="M38 40l92 92" stroke="#fffdf7" stroke-width="14" stroke-linecap="round"/><path d="M38 40l92 92" stroke="#14140f" stroke-width="7" stroke-linecap="round"/><text x="84" y="156" text-anchor="middle" font-family="Fira Code,monospace" font-weight="700" font-size="12" fill="#14140f">100% offline</text></svg>
+      <svg class="ill" viewBox="0 0 168 168" role="img" aria-label="Apple Silicon laptop"><rect width="168" height="168" fill="#a9d4f5"/><rect x="30" y="38" width="108" height="72" rx="8" fill="#14140f"/><rect x="38" y="46" width="92" height="56" rx="3" fill="#22221c"/><g font-family="Fira Code,monospace" font-size="9"><text x="44" y="62" fill="#b5e48c">LM Studio</text><rect x="44" y="70" width="70" height="5" rx="2.5" fill="#f3f1e8" opacity=".5"/><rect x="44" y="80" width="54" height="5" rx="2.5" fill="#f3f1e8" opacity=".5"/><rect x="44" y="90" width="62" height="5" rx="2.5" fill="#b5e48c" opacity=".8"/></g><path d="M18 114h132l-8 10H26z" fill="#14140f"/><text x="84" y="148" text-anchor="middle" font-family="Fira Code,monospace" font-weight="700" font-size="12" fill="#14140f">RAM = VRAM</text></svg>
+      <svg class="ill" viewBox="0 0 168 168" role="img" aria-label="Quant sizes"><rect width="168" height="168" fill="#efe9d8"/><g font-family="Fira Code,monospace" font-weight="700" font-size="11" fill="#14140f"><text x="18" y="38">Q8</text><text x="18" y="66">Q6</text><text x="18" y="94">Q4</text><text x="18" y="122">Q2</text></g><rect x="46" y="28" width="104" height="14" rx="7" fill="#14140f"/><rect x="46" y="56" width="80" height="14" rx="7" fill="#14140f" opacity=".75"/><rect x="46" y="84" width="58" height="14" rx="7" fill="#5a9e2f"/><rect x="46" y="112" width="32" height="14" rx="7" fill="#14140f" opacity=".35"/><text x="110" y="95" font-family="Fira Code,monospace" font-size="10" font-weight="700" fill="#5a9e2f">◀ best</text><text x="84" y="152" text-anchor="middle" font-family="Fira Code,monospace" font-weight="700" font-size="12" fill="#14140f">pick your size</text></svg>
+      <svg class="ill" viewBox="0 0 168 168" aria-hidden="true" focusable="false" role="presentation" aria-label="Graphics card"><rect width="168" height="168" fill="#b5e48c"/><rect x="22" y="52" width="124" height="62" rx="10" fill="#14140f"/><circle cx="58" cy="83" r="20" fill="#2d2c24"/><circle cx="58" cy="83" r="6" fill="#b5e48c"/><path d="M58 63v40M38 83h40M44 69l28 28M72 69L44 97" stroke="#b5e48c" stroke-width="3" opacity=".5"/><circle cx="110" cy="83" r="20" fill="#2d2c24"/><circle cx="110" cy="83" r="6" fill="#b5e48c"/><path d="M110 63v40M90 83h40M96 69l28 28M124 69L96 97" stroke="#b5e48c" stroke-width="3" opacity=".5"/><rect x="34" y="114" width="70" height="8" fill="#e8b04b"/><text x="84" y="142" text-anchor="middle" font-family="Fira Code,monospace" font-weight="700" font-size="14" fill="#14140f">24 GB VRAM</text></svg>
+      <svg class="ill" viewBox="0 0 168 168" aria-hidden="true" focusable="false" role="presentation" aria-label="Terminal running a model"><rect width="168" height="168" fill="#14140f"/><circle cx="20" cy="20" r="5" fill="#f87171"/><circle cx="36" cy="20" r="5" fill="#fbbf24"/><circle cx="52" cy="20" r="5" fill="#4ade80"/><g font-family="Fira Code,monospace" font-size="11"><text x="14" y="52" fill="#b5e48c">$ ollama run</text><text x="14" y="68" fill="#a3a092">pulling 16.6 GB</text><rect x="14" y="76" width="140" height="8" rx="4" fill="#2d2c24"/><rect x="14" y="76" width="104" height="8" rx="4" fill="#b5e48c"/><text x="14" y="104" fill="#a3a092">success</text><text x="14" y="124" fill="#f3f1e8">&gt;&gt;&gt; hi</text><rect x="60" y="114" width="7" height="13" fill="#b5e48c"><animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/></rect></g></svg>
+      <svg class="ill" viewBox="0 0 168 168" aria-hidden="true" focusable="false" role="presentation" aria-label="Private chat"><rect width="168" height="168" fill="#cdbff0"/><rect x="18" y="26" width="98" height="34" rx="16" fill="#fffdf7"/><rect x="30" y="38" width="60" height="5" rx="2.5" fill="#14140f"/><rect x="30" y="47" width="40" height="5" rx="2.5" fill="#14140f" opacity=".4"/><rect x="52" y="72" width="98" height="46" rx="16" fill="#14140f"/><rect x="64" y="84" width="72" height="5" rx="2.5" fill="#b5e48c"/><rect x="64" y="93" width="56" height="5" rx="2.5" fill="#f3f1e8" opacity=".6"/><rect x="64" y="102" width="64" height="5" rx="2.5" fill="#f3f1e8" opacity=".6"/><rect x="18" y="130" width="54" height="22" rx="11" fill="#fffdf7"/><circle cx="34" cy="141" r="3" fill="#14140f"/><circle cx="45" cy="141" r="3" fill="#14140f" opacity=".6"/><circle cx="56" cy="141" r="3" fill="#14140f" opacity=".3"/></svg>
+      <svg class="ill" viewBox="0 0 168 168" aria-hidden="true" focusable="false" role="presentation" aria-label="Works offline"><rect width="168" height="168" fill="#f4b183"/><path d="M40 78a62 62 0 0 1 88 0M54 94a40 40 0 0 1 60 0M68 110a18 18 0 0 1 32 0" stroke="#14140f" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="84" cy="124" r="7" fill="#14140f"/><path d="M38 40l92 92" stroke="#fffdf7" stroke-width="14" stroke-linecap="round"/><path d="M38 40l92 92" stroke="#14140f" stroke-width="7" stroke-linecap="round"/><text x="84" y="156" text-anchor="middle" font-family="Fira Code,monospace" font-weight="700" font-size="12" fill="#14140f">100% offline</text></svg>
+      <svg class="ill" viewBox="0 0 168 168" aria-hidden="true" focusable="false" role="presentation" aria-label="Apple Silicon laptop"><rect width="168" height="168" fill="#a9d4f5"/><rect x="30" y="38" width="108" height="72" rx="8" fill="#14140f"/><rect x="38" y="46" width="92" height="56" rx="3" fill="#22221c"/><g font-family="Fira Code,monospace" font-size="9"><text x="44" y="62" fill="#b5e48c">LM Studio</text><rect x="44" y="70" width="70" height="5" rx="2.5" fill="#f3f1e8" opacity=".5"/><rect x="44" y="80" width="54" height="5" rx="2.5" fill="#f3f1e8" opacity=".5"/><rect x="44" y="90" width="62" height="5" rx="2.5" fill="#b5e48c" opacity=".8"/></g><path d="M18 114h132l-8 10H26z" fill="#14140f"/><text x="84" y="148" text-anchor="middle" font-family="Fira Code,monospace" font-weight="700" font-size="12" fill="#14140f">RAM = VRAM</text></svg>
+      <svg class="ill" viewBox="0 0 168 168" aria-hidden="true" focusable="false" role="presentation" aria-label="Quant sizes"><rect width="168" height="168" fill="#efe9d8"/><g font-family="Fira Code,monospace" font-weight="700" font-size="11" fill="#14140f"><text x="18" y="38">Q8</text><text x="18" y="66">Q6</text><text x="18" y="94">Q4</text><text x="18" y="122">Q2</text></g><rect x="46" y="28" width="104" height="14" rx="7" fill="#14140f"/><rect x="46" y="56" width="80" height="14" rx="7" fill="#14140f" opacity=".75"/><rect x="46" y="84" width="58" height="14" rx="7" fill="#5a9e2f"/><rect x="46" y="112" width="32" height="14" rx="7" fill="#14140f" opacity=".35"/><text x="110" y="95" font-family="Fira Code,monospace" font-size="10" font-weight="700" fill="#5a9e2f">◀ best</text><text x="84" y="152" text-anchor="middle" font-family="Fira Code,monospace" font-weight="700" font-size="12" fill="#14140f">pick your size</text></svg>
+    </div></div>
+    <div class="strip-note">GPU, Mac or plain CPU — it all runs locally.</div>
+    </section>
+
+  <section id="picker">
+    <span class="tag">step 1 · picker</span>
+    <h2>Find the model that fits</h2>
+    <p class="sub">Each pick was matched to its Hugging Face repo and file. Sizes are the real download sizes.</p>
+    <div class="picker">
+      <div class="pane">
+        <h3><i>1</i>How much memory do you have?</h3>
+        <div class="opts" id="mem"></div>
+        <h3><i>2</i>Which app?</h3>
+        <div class="opts" id="app">
+          <button class="opt" data-a="lms" aria-pressed="true">LM Studio<small>point and click</small></button>
+          <button class="opt" data-a="ollama" aria-pressed="false">Ollama<small>one terminal command</small></button>
+        </div>
+      </div>
+      <div class="pane result" id="result" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="install">
+    <span class="tag">step 2 · install</span>
+    <h2>Set it up in 3 steps</h2>
+    <p class="sub">Both apps are free, work on Windows, Mac and Linux, and don't clash — install both if you like.</p>
+    <div class="apps">
+      <div class="app">
+        <h3>LM Studio</h3><div class="hint">easiest · normal app</div>
+        <ol>
+          <li><b>Install</b> from <a href="https://lmstudio.ai" target="_blank" rel="noopener">lmstudio.ai</a>.</li>
+          <li><b>Download the model:</b> open the Discover tab, paste the repo name from the picker, choose the file it shows.</li>
+          <li><b>Chat:</b> open the Chat tab and load the model. Want an API? Developer tab → start server.</li>
+        </ol>
+        <div class="lbl">local API</div>
+        <div class="cmd"><code>http://localhost:1234/v1</code><button data-copy="http://localhost:1234/v1">Copy</button></div>
+      </div>
+      <div class="app">
+        <h3>Ollama</h3><div class="hint">one command · great for apps</div>
+        <ol>
+          <li><b>Install</b> from <a href="https://ollama.com/download" target="_blank" rel="noopener">ollama.com/download</a> (Linux: command below).</li>
+          <li><b>Run the model:</b> paste the <code>ollama run hf.co/…</code> command from the picker. It downloads and starts chatting.</li>
+          <li><b>Use it anywhere:</b> chat in the terminal or point apps at the local API.</li>
+        </ol>
+        <div class="lbl">linux install</div>
+        <div class="cmd"><code>curl -fsSL https://ollama.com/install.sh | sh</code><button data-copy="curl -fsSL https://ollama.com/install.sh | sh">Copy</button></div>
+        <div class="lbl">local API</div>
+        <div class="cmd"><code>http://localhost:11434/v1</code><button data-copy="http://localhost:11434/v1">Copy</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="models">
+    <span class="tag">the picks</span>
+    <h2>Four models, one per GPU size</h2>
+    <p class="sub">"Abliterated" and "heretic" mean the refusal behaviour was removed from the weights. Quality still depends on the base model.</p>
+    <div class="models" id="models-list"></div>
+  </section>
+
+  <section id="quants">
+    <span class="tag">quants</span>
+    <h2>What's Q4? Will it fit?</h2>
+    <p class="sub">A quant is a compressed version of a model. Lower number = smaller file, slightly less smart.</p>
+    <div class="quant">
+      <div class="ladder">
+        <div><b>Q8</b><span>almost perfect · biggest</span></div>
+        <div><b>Q6 / Q5</b><span>smarter · bigger</span></div>
+        <div><b class="best">Q4</b><span class="best">best balance · start here</span></div>
+        <div><b>Q3 / IQ3</b><span>to squeeze it in</span></div>
+        <div><b>Q2</b><span>last resort</span></div>
+      </div>
+      <div class="pane calc">
+        <label for="fsize">Will this file fit?</label>
+        <div class="in">
+          <input type="number" id="fsize" value="7.4" min="0" step="0.1" aria-label="File size in GB">
+          <select id="vram" aria-label="Your GPU memory"><option value="8">8 GB</option><option value="12" selected>12 GB</option><option value="16">16 GB</option><option value="24">24 GB</option><option value="32">32 GB</option></select>
+        </div>
+        <div class="fit" id="fit"></div>
+        <small>Rule of thumb: file size + 2–4 GB for chat memory should fit in your GPU memory. It's an estimate — long chats need more.</small>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <span class="tag">faq</span>
+    <h2>Quick answers</h2>
+    <div style="margin-top:20px">
+      <details><summary>Is it really free and offline?</summary><p>Yes. LM Studio and Ollama are free. You need internet once to download the model. After that it runs fully on your PC — no account, no internet, nothing sent anywhere.</p></details>
+      <details><summary>LM Studio or Ollama?</summary><p>LM Studio if you want a normal app with buttons. Ollama if you're fine with one terminal command or want to plug the model into other apps. You can have both.</p></details>
+      <details><summary>No GPU, or I'm on a Mac?</summary><p>Apple Silicon Macs use system memory as GPU memory, so a 16 GB Mac can run the 12B pick and a 32 GB Mac the 27B pick (roughly). With no GPU it still works on the CPU, just slower — choose a smaller model.</p></details>
+      <details><summary>Ollama says "not a valid quantization"?</summary><p>Some repos name their file Q4_K, which Ollama doesn't accept as a label. That's why the Gemma command has no label at the end. In LM Studio just pick the file by name.</p></details>
+      <details><summary>Is this legal? Anything off-limits?</summary><p>Running a local model is legal in most places, but what you create must be legal where you live. Content involving minors, real people without consent, or anything illegal is never okay — no matter which model you use.</p></details>
+    </div>
+  </section>
+
+  <div class="band">
+    <div><h2>Get new uncensored models first.</h2><p>I post fresh local AI models and tools as soon as I find them.</p></div>
+    <a class="btn" href="https://x.com/intent/follow?screen_name=27_bishal" target="_blank" rel="noopener">Follow @27_bishal ↗</a>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>LocalNSFW · 18+ only · independent guide, not affiliated with any model, app or provider. Check each model's license.</span>
+    <span>Made by <a href="https://x.com/27_bishal" target="_blank" rel="noopener">@27_bishal</a></span>
+  </div>
+</footer>
+<div class="toast" id="toast">Copied!</div>
+
+<script>
+const MODELS={
+  s:{vr:"8 GB",name:"Qwen3.8 9B Heretic",q:"Q4_K_M",size:"5.8 GB",desc:"Small and quick. Refusals removed with heretic. Runs on almost any GPU.",repo:"mradermacher/Qwen3.8-9B-Distill-uncensored-heretic-GGUF",tag:":Q4_K_M"},
+  m:{vr:"12 GB",name:"Gemma 4 12B Abliterated",q:"Q4_K",size:"7.4 GB",desc:"Google Gemma 4 12B with refusals removed. The sweet spot for 12 GB cards.",repo:"huihui-ai/Huihui-gemma-4-12B-it-qat-q4_0-unquantized-abliterated-GGUF",tag:""},
+  l:{vr:"16 GB",name:"Dolphin Mistral 24B Venice",q:"IQ4_XS",size:"12.8 GB",desc:"Steerable, low-refusal 24B squeezed into 16 GB.",repo:"bartowski/cognitivecomputations_Dolphin-Mistral-24B-Venice-Edition-GGUF",tag:":IQ4_XS"},
+  x:{vr:"24 GB",name:"Qwen3.8 27B Abliterated",q:"Q4_K_M",size:"16.6 GB",desc:"The biggest pick. Smartest replies for 24 GB cards.",repo:"huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF",tag:":Q4_K_M"}
+};
+const MEM=[
+  {k:"8",l:"8 GB GPU",s:"RTX 3060 Ti, 4060…",m:"s"},
+  {k:"12",l:"12 GB GPU",s:"RTX 3060, 4070…",m:"m"},
+  {k:"16",l:"16 GB GPU",s:"4060 Ti 16G, 4080…",m:"l"},
+  {k:"24",l:"24 GB+ GPU",s:"3090, 4090, 5090…",m:"x"},
+  {k:"mac16",l:"Mac 16–24 GB",s:"Apple Silicon",m:"m",note:"Mac uses system memory as GPU memory."},
+  {k:"mac32",l:"Mac 32 GB+",s:"Apple Silicon",m:"x",note:"Mac uses system memory as GPU memory."},
+  {k:"cpu",l:"No GPU",s:"CPU + 16 GB RAM",m:"s",note:"Runs on CPU — works, just slower."},
+  {k:"cpu32",l:"No GPU",s:"CPU + 32 GB+ RAM",m:"m",note:"Runs on CPU — works, just slower."}
+];
+const $=s=>document.querySelector(s);
+let mem="12",app="lms";
+const ollamaCmd=m=>`ollama run hf.co/${m.repo}${m.tag}`;
+const hf=m=>`https://huggingface.co/${m.repo}`;
+
+$("#mem").innerHTML=MEM.map(o=>`<button class="opt" data-m="${o.k}" aria-pressed="${o.k===mem}">${o.l}<small>${o.s}</small></button>`).join("");
+function renderResult(){
+  const o=MEM.find(x=>x.k===mem),m=MODELS[o.m];
+  const step=app==="lms"
+    ?`<div class="lbl">paste in LM Studio → Discover</div><div class="cmd"><code>${m.repo}</code><button data-copy="${m.repo}">Copy</button></div><div class="lbl">then pick the file containing</div><div class="cmd"><code>${m.q}</code><button data-copy="${m.q}">Copy</button></div>`
+    :`<div class="lbl">run in your terminal</div><div class="cmd"><code>${ollamaCmd(m)}</code><button data-copy="${ollamaCmd(m)}">Copy</button></div>`;
+  $("#result").innerHTML=`<span class="tag">your pick</span><div class="model">${m.name}</div>
+    <div class="meta"><span>${m.q}</span><span>${m.size} file</span><span>fits ${m.vr}</span></div>
+    <p>${m.desc}${o.note?" "+o.note:""}</p>${step}
+    <a class="btn" style="margin-top:8px" href="${hf(m)}" target="_blank" rel="noopener">View on Hugging Face ↗</a>`;
+}
+$("#mem").addEventListener("click",e=>{const b=e.target.closest(".opt");if(!b)return;mem=b.dataset.m;$("#mem").querySelectorAll(".opt").forEach(x=>x.setAttribute("aria-pressed",x===b));renderResult()});
+$("#app").addEventListener("click",e=>{const b=e.target.closest(".opt");if(!b)return;app=b.dataset.a;$("#app").querySelectorAll(".opt").forEach(x=>x.setAttribute("aria-pressed",x===b));renderResult()});
+renderResult();
+
+$("#models-list").innerHTML=Object.entries(MODELS).map(([k,m])=>`
+  <article class="mc"><span class="vr">${m.vr} GPU</span><h3>${m.name}</h3><p>${m.desc}</p>
+  <span class="meta">${m.q} · ${m.size}</span>
+  <div class="act"><button class="btn hot" data-copy="${ollamaCmd(m)}">Copy Ollama cmd</button><a class="btn" href="${hf(m)}" target="_blank" rel="noopener">HF ↗</a></div></article>`).join("");
+
+function fit(){
+  const f=parseFloat($("#fsize").value)||0,v=+$("#vram").value,el=$("#fit");
+  if(f+4<=v){el.className="fit ok";el.textContent=`✓ Fits with room for long chats (${f} + 4 ≤ ${v} GB)`}
+  else if(f+2<=v){el.className="fit mid";el.textContent=`≈ Fits, but keep chats short (${f} + 2 ≤ ${v} GB)`}
+  else{el.className="fit bad";el.textContent=`✗ Too big — try a smaller quant or model`}
+}
+$("#fsize").addEventListener("input",fit);$("#vram").addEventListener("change",fit);fit();
+
+document.addEventListener("click",async e=>{
+  const b=e.target.closest("[data-copy]");if(!b)return;
+  try{await navigator.clipboard.writeText(b.dataset.copy)}catch(err){}
+  const t=$("#toast");t.classList.add("show");setTimeout(()=>t.classList.remove("show"),1300);
+});
+
+// age gate
+const gate=$("#gate");
+function open(){gate.hidden=true;document.body.classList.remove("locked")}
+try{if(sessionStorage.getItem("ln-18")==="1")open()}catch(e){}
+$("#enter").addEventListener("click",()=>{try{sessionStorage.setItem("ln-18","1")}catch(e){}open()});
+
+const root=document.documentElement;
+try{const t=localStorage.getItem("ln-theme");if(t)root.dataset.theme=t}catch(e){}
+$("#theme").addEventListener("click",()=>{const d=root.dataset.theme?root.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;root.dataset.theme=d?"light":"dark";try{localStorage.setItem("ln-theme",root.dataset.theme)}catch(e){}});
+</script>
+</body>
+</html>
